@@ -6,6 +6,9 @@ const vm = require('vm');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://yitianshiyan.ccwu.cc';
+// Netlify serves extension-less URLs as the canonical form (pretty URLs are on),
+// so every absolute reference uses /injectors/<model> without .html.
+const pageUrl = m => `${SITE}/injectors/${m}`;
 const COMPANY = 'Henan Zhongjin Hongsheng Trading Co., Ltd.';
 const BRAND = 'Zhongjin Hongsheng';
 const WA = '8619137180477';
@@ -78,7 +81,7 @@ function page(m) {
     ],
     offers: {
       '@type': 'Offer',
-      url: `${SITE}/injectors/${m}.html`,
+      url: pageUrl(m),
       availability: 'https://schema.org/InStock',
       seller: { '@type': 'Organization', name: COMPANY, url: SITE }
     }
@@ -91,13 +94,13 @@ function page(m) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${SITE}/injectors/${m}.html">
+<link rel="canonical" href="${pageUrl(m)}">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="${esc(BRAND)}">
 <meta property="og:title" content="${esc(m)} Common Rail Injector — cross-ref ${spaced(m)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${SITE}/injectors/${m}.html">
+<meta property="og:url" content="${pageUrl(m)}">
 <meta property="og:image" content="${SITE}/images_jpg/${m}.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(m)} Common Rail Injector">
@@ -221,7 +224,7 @@ for (const m of MODELS) {
 // --- sitemap ---
 const urls = [
   { loc: `${SITE}/`, pr: '1.0', cf: 'daily' },
-  ...MODELS.map(m => ({ loc: `${SITE}/injectors/${m}.html`, pr: '0.8', cf: 'monthly' }))
+  ...MODELS.map(m => ({ loc: pageUrl(m), pr: '0.8', cf: 'monthly' }))
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -238,6 +241,7 @@ fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
 // --- robots ---
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *
 Allow: /
+Disallow: /thanks
 Disallow: /thanks.html
 
 Sitemap: ${SITE}/sitemap.xml

@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /thanks
 Disallow: /thanks.html
 
 Sitemap: https://yitianshiyan.ccwu.cc/sitemap.xml
