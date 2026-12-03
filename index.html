@@ -133,8 +133,11 @@
   .card:hover{border-color:var(--signal);transform:translateY(-2px)}
   .card::before{content:"";position:absolute;top:-1px;left:-1px;width:0;height:2px;background:var(--signal);transition:width .2s;z-index:2}
   .card:hover::before{width:34px}
-  .card .thumb{position:relative;cursor:zoom-in;border-bottom:1px solid var(--line);background:#fff;aspect-ratio:1;overflow:hidden}
-  .card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .card .thumb{position:relative;display:block;cursor:pointer;border-bottom:1px solid var(--line);background:#fff;aspect-ratio:1;overflow:hidden}
+  .card .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s cubic-bezier(.2,.7,.3,1)}
+  .card:hover .thumb img{transform:scale(1.045)}
+  .card .thumb .go{position:absolute;right:9px;bottom:9px;font-family:var(--mono);font-size:.66rem;line-height:1;background:rgba(21,25,28,.88);color:#fff;padding:5px 8px;opacity:0;transform:translateY(5px);transition:opacity .2s,transform .2s;z-index:1}
+  .card:hover .thumb .go{opacity:1;transform:translateY(0)}
   .card .ref{position:absolute;top:9px;left:9px;font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;background:rgba(21,25,28,.86);color:#fff;padding:4px 7px;z-index:1}
   .card .meta{padding:13px 14px 14px;display:flex;flex-direction:column;gap:11px;flex:1}
   .card .pn{font-family:var(--mono);font-size:1.06rem;font-weight:600;letter-spacing:-.01em;color:var(--ink);text-decoration:none;display:inline-block}
@@ -168,7 +171,9 @@
   .spec{display:none;grid-column:1/-1;border-top:1px dashed var(--line);padding-top:14px;margin-top:2px;grid-template-columns:auto 1fr;gap:16px;align-items:start}
   .card.open .spec{display:grid}
   .card.open{border-color:var(--signal)}
-  .spec .spimg{width:104px;height:104px;object-fit:cover;border:1px solid var(--line);cursor:zoom-in;background:#fff}
+  .spec .spimg-a{display:block;width:104px;height:104px;border:1px solid var(--line);background:#fff;overflow:hidden}
+  .spec .spimg{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer;transition:transform .4s}
+  .spec .spimg-a:hover .spimg{transform:scale(1.06)}
   .spec .sptable{font-family:var(--mono);font-size:.63rem;line-height:1.85;color:#4c555a;min-width:0}
   .spec .sptable .row{display:flex;gap:8px;border-bottom:1px solid var(--line);padding:2px 0}
   .spec .sptable .row:last-child{border-bottom:none}
@@ -870,14 +875,14 @@
     }
     grid.innerHTML=list.map(m=>`
       <article class="card ${cart.has(m)?'added':''}">
-        <div class="thumb" onclick="zoom('${m}')"><img src="images_jpg/${m}.jpg${SHARE_Q}" alt="Injector ${m}" loading="lazy"><span class="ref">REF</span></div>
+        <a class="thumb" href="injectors/${m}.html" aria-label="Open full specification for ${m}"><img src="images_jpg/${m}.jpg${SHARE_Q}" alt="Common rail injector ${m}" loading="lazy"><span class="ref">REF</span><span class="go" aria-hidden="true">↗</span></a>
         <div class="meta">
           <a class="pn" href="injectors/${m}.html">${m}</a>
           <button class="add" onclick="pick('${m}',this)">${cart.has(m)?t('added'):t('add')}</button>
           <button class="sp-btn" type="button" onclick="toggleSpec('${m}',this)">${t('specOpen')}</button>
         </div>
         <div class="spec" id="spec-${m}">
-          <img class="spimg" src="images_jpg/${m}.jpg${SHARE_Q}" alt="${m}" onclick="zoom('${m}')">
+          <a class="spimg-a" href="injectors/${m}.html" aria-label="Open full specification for ${m}"><img class="spimg" src="images_jpg/${m}.jpg${SHARE_Q}" alt="Common rail injector ${m}"></a>
           <div class="sptable">
             <div class="row"><span class="k">${t('modelLabel')}</span><span class="v hi">${m}</span></div>
             <div class="row"><span class="k">${t('spSeries')}</span><span class="v">${m.slice(0,8)}xx</span></div>
