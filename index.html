@@ -179,6 +179,16 @@
   .qc .item .tag{font-family:var(--mono);font-size:.58rem;letter-spacing:.16em;color:var(--steel);text-transform:uppercase}
   .qc .item h3{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:1.45rem;margin:14px 0 9px;line-height:1}
   .qc .item p{font-size:.87rem;color:#5a6368}
+  .visit{display:grid;grid-template-columns:1.15fr 1fr;gap:0;margin-top:24px;border:1px solid var(--line);background:#fff}
+  .visit-img{overflow:hidden;min-height:280px}
+  .visit-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .visit-txt{padding:34px 32px;display:flex;flex-direction:column;justify-content:center}
+  .visit-txt .tag{font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--steel)}
+  .visit-txt h3{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:2rem;line-height:1;margin:14px 0 16px}
+  .visit-txt p{font-size:.9rem;color:#5a6368;line-height:1.65}
+  .visit-stat{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);display:flex;align-items:baseline;gap:12px}
+  .visit-stat b{font-family:var(--cond);font-size:2.4rem;line-height:1;color:var(--signal)}
+  .visit-stat span{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--steel)}
 
   /* ---------- Process ---------- */
   .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));border:1px solid var(--line)}
@@ -271,6 +281,9 @@
     .steps{grid-template-columns:1fr 1fr}
     .steps .step:nth-child(2){border-right:none}
     .steps .step:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .visit{grid-template-columns:1fr}
+    .visit-img{min-height:220px}
+    .visit-txt{padding:26px 22px}
   }
   @media(max-width:560px){
     .form{grid-template-columns:1fr}
@@ -413,6 +426,15 @@
       <div class="item"><div class="tag" data-i18n="qc2t">Check 02</div><h3 data-i18n="qc2h">Appearance</h3><p data-i18n="qc2d">Outer finish and appearance of each injector inspected before packing.</p></div>
       <div class="item"><div class="tag" data-i18n="qc3t">Check 03</div><h3 data-i18n="qc3h">Packing</h3><p data-i18n="qc3d">Secure packing for international transit so parts arrive in good condition.</p></div>
       <div class="item"><div class="tag" data-i18n="qc4t">Check 04</div><h3 data-i18n="qc4h">Order accuracy</h3><p data-i18n="qc4d">Models and quantities confirmed against your list before dispatch.</p></div>
+    </div>
+    <div class="visit">
+      <div class="visit-img"><img src="assets/client-visit.jpg" alt="Customer visit — face-to-face discussion at our office" loading="lazy"></div>
+      <div class="visit-txt">
+        <div class="tag" data-i18n="visitTag">Face to face</div>
+        <h3 data-i18n="visitH">Customers visit us</h3>
+        <p data-i18n="visitP">We meet customers in person — discussing models, checking samples and confirming details face to face. This is a real photo from one of those visits.</p>
+        <div class="visit-stat"><b data-i18n="visitStatN">102</b> <span data-i18n="visitStatK">listed part numbers</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -605,6 +627,7 @@
       qc2t:"Check 02", qc2h:"Appearance", qc2d:"Outer finish and appearance of each injector inspected before packing.",
       qc3t:"Check 03", qc3h:"Packing", qc3d:"Secure packing for international transit so parts arrive in good condition.",
       qc4t:"Check 04", qc4h:"Order accuracy", qc4d:"Models and quantities confirmed against your list before dispatch.",
+      visitTag:"Face to face", visitH:"Customers visit us", visitP:"We meet customers in person — discussing models, checking samples and confirming details face to face. This is a real photo from one of those visits.", visitStatN:"102", visitStatK:"listed part numbers",
       idx4:"04 — Ordering", h2process:"From enquiry to shipment", processSub:"A clear four-step path, so you always know what happens next.",
       pr1t:"Send your list", pr1d:"Part numbers, or a photo of your old injector.", pr2t:"We confirm", pr2d:"We verify references and availability with you.",
       pr3t:"Get a quote", pr3d:"Pricing and shipping options for your quantity.", pr4t:"Shipment", pr4d:"After confirmation, delivery to your country.",
@@ -640,6 +663,7 @@
       qc2t:"检查 02", qc2h:"外观", qc2d:"包装前检查每支喷油器的外观与工艺。",
       qc3t:"检查 03", qc3h:"包装", qc3d:"牢固包装，确保国际运输后完好送达。",
       qc4t:"检查 04", qc4h:"订单准确", qc4d:"发货前按清单复核型号与数量。",
+      visitTag:"面对面", visitH:"客户到访", visitP:"我们与客户当面沟通——核对型号、查看样品、确认细节。这是其中一次到访的真实合影。", visitStatN:"102", visitStatK:"在列零件号",
       idx4:"04 — 订购", h2process:"从询价到发货", processSub:"清晰的四步流程，让您随时知道下一步。",
       pr1t:"发送清单", pr1d:"零件号，或旧喷油器的照片。", pr2t:"我们确认", pr2d:"与您核对参考号与库存。",
       pr3t:"获取报价", pr3d:"按您的数量提供价格与运输方案。", pr4t:"发货", pr4d:"确认后发往您所在国家。",
@@ -675,6 +699,7 @@
       qc2t:"Control 02", qc2h:"Apariencia", qc2d:"Inspeccionamos el acabado de cada inyector antes del embalaje.",
       qc3t:"Control 03", qc3h:"Embalaje", qc3d:"Embalaje seguro para tránsito internacional.",
       qc4t:"Control 04", qc4h:"Exactitud", qc4d:"Confirmamos modelos y cantidades con su lista antes del despacho.",
+      visitTag:"Cara a cara", visitH:"Clientes nos visitan", visitP:"Recibimos a clientes en persona: revisamos referencias, comprobamos muestras y confirmamos detalles cara a cara. Esta es una foto real de una de esas visitas.", visitStatN:"102", visitStatK:"referencias listadas",
       idx4:"04 — Pedido", h2process:"De la consulta al envío", processSub:"Cuatro pasos claros para que siempre sepa qué sigue.",
       pr1t:"Envíe su lista", pr1d:"Referencias o foto de su inyector usado.", pr2t:"Confirmamos", pr2d:"Verificamos referencias y disponibilidad.",
       pr3t:"Reciba una oferta", pr3d:"Precio y opciones de envío según su cantidad.", pr4t:"Envío", pr4d:"Tras la confirmación, entrega en su país.",
@@ -710,6 +735,7 @@
       qc2t:"Contrôle 02", qc2h:"Apparence", qc2d:"L'aspect et la finition de chaque injecteur sont inspectés avant emballage.",
       qc3t:"Contrôle 03", qc3h:"Emballage", qc3d:"Emballage solide pour le transport international.",
       qc4t:"Contrôle 04", qc4h:"Exactitude", qc4d:"Modèles et quantités revérifiés avant l'expédition.",
+      visitTag:"En face à face", visitH:"Clients nous rendent visite", visitP:"Nous recevons les clients en personne : examen des références, vérification des échantillons et confirmation des détails. Voici une photo réelle de l'une de ces visites.", visitStatN:"102", visitStatK:"références listées",
       idx4:"04 — Commande", h2process:"De la demande à l'expédition", processSub:"Quatre étapes claires pour savoir ce qui suit.",
       pr1t:"Envoyez votre liste", pr1d:"Références ou photo de votre ancien injecteur.", pr2t:"Nous confirmons", pr2d:"Nous vérifions références et disponibilité.",
       pr3t:"Recevez un devis", pr3d:"Prix et options d'expédition selon votre quantité.", pr4t:"Expédition", pr4d:"Après confirmation, livraison dans votre pays.",
