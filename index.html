@@ -89,7 +89,7 @@
 
   /* ---------- Catalog (locked by default) ---------- */
   .gate{display:none;border:1px dashed var(--line);background:rgba(255,255,255,.6);padding:40px 28px;text-align:center}
-  .catalog-locked .toolbar,.catalog-locked .count,.catalog-locked .grid{display:none}
+  .catalog-locked .toolbar,.catalog-locked .count,.catalog-locked .grid,.catalog-locked .xref{display:none}
   .catalog-locked .gate{display:block}
   .gate .gl{font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--signal)}
   .gate h3{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:clamp(1.8rem,4vw,2.8rem);margin:12px 0}
@@ -123,6 +123,43 @@
   .noresult b{color:var(--signal)}
   .hide-cat{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;background:none;border:none;color:var(--steel);cursor:pointer;border-bottom:1px solid var(--line);padding:2px 0;margin-left:auto}
   .hide-cat:hover{color:var(--signal);border-color:var(--signal)}
+
+  /* ---------- Cross-reference / category rail (catalog) ---------- */
+  .xref{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+  .xref .blk{background:#fff;border:1px solid var(--line);padding:18px 20px}
+  .xref .blk .mini-tag{display:block;margin-bottom:13px}
+  .xref .cats{display:flex;flex-wrap:wrap;gap:6px}
+  .xref .cats button{font-family:var(--mono);font-size:.66rem;letter-spacing:.04em;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 10px;cursor:pointer;transition:all .14s;text-align:left}
+  .xref .cats button b{color:var(--signal);font-weight:600;margin-right:6px}
+  .xref .cats button:hover{border-color:var(--signal)}
+  .xref .cats button.active{background:var(--graphite);border-color:var(--graphite);color:#fff}
+  .xref .cats button.active b{color:var(--signal)}
+  .xref .brands{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:7px}
+  .xref .brands button{font-family:var(--cond);font-weight:700;font-size:.95rem;letter-spacing:.02em;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 8px;cursor:pointer;transition:all .14s;text-transform:uppercase}
+  .xref .brands button:hover{border-color:var(--signal);color:var(--signal)}
+  .xref .brands button.active{background:var(--signal);border-color:var(--signal);color:#fff}
+  .xref .brands button small{display:block;font-family:var(--mono);font-size:.52rem;font-weight:400;letter-spacing:.1em;color:var(--steel);margin-top:3px}
+  .xref .brands button.active small{color:#ffe0d2}
+
+  /* ---------- Expandable spec drawer ---------- */
+  .spec{display:none;grid-column:1/-1;border-top:1px dashed var(--line);padding-top:14px;margin-top:2px;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+  .card.open .spec{display:grid}
+  .card.open{border-color:var(--signal)}
+  .spec .spimg{width:104px;height:104px;object-fit:cover;border:1px solid var(--line);cursor:zoom-in;background:#fff}
+  .spec .sptable{font-family:var(--mono);font-size:.63rem;line-height:1.85;color:#4c555a;min-width:0}
+  .spec .sptable .row{display:flex;gap:8px;border-bottom:1px solid var(--line);padding:2px 0}
+  .spec .sptable .row:last-child{border-bottom:none}
+  .spec .sptable .k{color:var(--steel);text-transform:uppercase;letter-spacing:.08em;font-size:.57rem;min-width:74px}
+  .spec .sptable .v{color:var(--ink);word-break:break-word}
+  .spec .sptable .v.hi{color:var(--signal)}
+  .spec .spacts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+  .spec .spacts button,.spec .spacts a{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:all .14s}
+  .spec .spacts button:hover,.spec .spacts a:hover{border-color:var(--signal);color:var(--signal)}
+  .spec .spacts a{border-color:var(--signal);color:var(--signal)}
+  .sp-btn{font-family:var(--mono);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;background:none;border:none;border-bottom:1px solid var(--line);color:var(--steel);cursor:pointer;padding:0 0 2px;text-align:left;align-self:flex-start}
+  .sp-btn:hover{color:var(--signal);border-color:var(--signal)}
+  .card.open .sp-btn{color:var(--signal);border-color:var(--signal)}
+  .grid{transition:opacity .12s}
 
   /* ---------- Series ---------- */
   .series{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line)}
@@ -239,6 +276,10 @@
     .steps{grid-template-columns:1fr}
     .steps .step{border-right:none;border-bottom:1px solid var(--line)}
     .stat .n{font-size:2rem}
+    .stats{flex-wrap:wrap}
+    .stat{flex:1 1 45%;border-bottom:1px solid var(--linedk);padding-bottom:14px}
+    .stat:nth-child(2n){border-right:none}
+    .xref{grid-template-columns:1fr}
     .tb{grid-template-columns:1fr 1fr}
     .tb div:nth-child(2){border-right:none}
   }
@@ -285,6 +326,7 @@
       <div class="stat"><div class="n">102</div><div class="k" data-i18n="stat1k">Listed part numbers</div></div>
       <div class="stat"><div class="n"><em>100</em>%</div><div class="k" data-i18n="stat2k">Checked before dispatch</div></div>
       <div class="stat"><div class="n">24<em>h</em></div><div class="k" data-i18n="stat3k">Quotation response</div></div>
+      <div class="stat"><div class="n">4</div><div class="k" data-i18n="stat4k">Languages supported</div></div>
     </div>
   </div>
   <div class="titleblock">
@@ -310,9 +352,25 @@
       <button class="btn btn-solid" data-open-catalog data-i18n="gateBtn">Open catalogue ↗</button>
     </div>
     <div class="toolbar">
-      <div class="search"><input id="search" type="text" data-i18n-ph="searchPh" placeholder="Search by part number" autocomplete="off" aria-label="Search part number"></div>
-      <div class="chips" id="chips"></div>
+      <div class="search"><input id="search" type="text" data-i18n-ph="searchPh" placeholder="Search by part number, e.g. 0 445 110 011" autocomplete="off" aria-label="Search part number"></div>
       <button class="hide-cat" id="hideCat" data-i18n="hideCat">Hide catalogue</button>
+    </div>
+    <div class="xref" id="xref">
+      <div class="blk">
+        <span class="mini-tag" data-i18n="browseTag">Browse by series prefix</span>
+        <div class="cats" id="cats"></div>
+      </div>
+      <div class="blk">
+        <span class="mini-tag" data-i18n="brandTag">Cross-reference by brand</span>
+        <div class="brands" id="brands">
+          <button type="button" data-brand="BOSCH">Bosch<small>0445 / 0445 110</small></button>
+          <button type="button" data-brand="DELPHI">Delphi<small>R- / 284</small></button>
+          <button type="button" data-brand="DENSO">Denso<small>095000 / 23670</small></button>
+          <button type="button" data-brand="CUMMINS">Cummins<small>526 / 492</small></button>
+          <button type="button" data-brand="CAT">Caterpillar<small>10R / 32B</small></button>
+          <button type="button" data-brand="YANMAR">Yanmar<small>719 / 4TNV</small></button>
+        </div>
+      </div>
     </div>
     <div class="count"><b id="shown">102</b> <span data-i18n="shownSuffix">of 102 references shown</span></div>
     <div class="grid" id="grid"></div>
@@ -523,11 +581,14 @@
       brandSub:"FUEL INJECTION SYSTEMS", nCat:"Catalogue", nSeries:"Series", nInspect:"Inspection", nOrder:"Ordering", nNews:"News", nCompany:"Company", nEnquiry:"Enquiry",
       eyebrow:"Technical Catalogue &nbsp;/&nbsp; Rev. 05 &nbsp;/&nbsp; 2026", h1a:"DIESEL", h1b:"Common Rail", h1c:"Injectors",
       lead:"Precision diesel fuel injection components. <b>102 part numbers</b>, each verified against its engraved marking — supplied to distributors and workshops across Africa, South America and the Middle East.",
-      ctaView:"View catalogue ↗", ctaQuote:"Request a quotation", stat1k:"Listed part numbers", stat2k:"Checked before dispatch", stat3k:"Quotation response",
+      ctaView:"View catalogue ↗", ctaQuote:"Request a quotation", stat1k:"Listed part numbers", stat2k:"Checked before dispatch", stat3k:"Quotation response", stat4k:"Languages supported",
       tbDrawingTitle:"Drawing title", tbDrawingVal:"Common Rail Injector Catalogue", tbDwg:"Dwg no.", tbRev:"Revision", tbSupplier:"Supplier",
       idx1:"01 — Catalogue", h2cat:"Part number index", catSub:"Search by part number, isolate a series prefix, then add models to your enquiry list.",
       gateL:"Restricted view", gateH:"Open the part number index", gateP:"The 102 listed part numbers are hidden here. Open the catalogue to search, filter and build an enquiry list.", gateBtn:"Open catalogue ↗",
-      searchPh:"Search by part number", hideCat:"Hide catalogue", shownSuffix:"of 102 references shown", allModels:"All models",
+      searchPh:"Search by part number, e.g. 0 445 110 011", hideCat:"Hide catalogue", shownSuffix:"of 102 references shown", allModels:"All models",
+      browseTag:"Browse by series prefix", brandTag:"Cross-reference by brand",
+      specOpen:"Spec sheet +", specClose:"Close spec −", spSeries:"Series", spSystem:"System", spFit:"Application", spPhoto:"Photo", spVerify:"Confirm with us — send the marking on your old injector", spReal:"Real product photo",
+      noBrandTitle:"Not in the online list yet", noBrandBtn:"Send us your number for a cross-reference check ↗",
       noResult:"No reference matches. <b>Send us your number</b> — more models available than listed.", add:"+ Add to enquiry", added:"✓ Added",
       idx2:"02 — Series", h2series:"Wide coverage. One source.", seriesSub:"Our injector range covers widely used part-number families. Mixed-model trial orders are welcome.",
       seriesP1:"Our injector range covers a broad range of diesel applications. We supply over 100 part numbers, so distributors and workshops can combine models in a single order.",
@@ -555,11 +616,14 @@
       brandSub:"燃油喷射系统", nCat:"产品目录", nSeries:"系列", nInspect:"检验", nOrder:"订购", nNews:"资讯", nCompany:"公司", nEnquiry:"询价",
       eyebrow:"技术目录 &nbsp;/&nbsp; 版本 05 &nbsp;/&nbsp; 2026", h1a:"柴油", h1b:"共轨", h1c:"喷油器",
       lead:"精密柴油燃油喷射部件。<b>102 个零件号</b>，逐一核对刻印编号——供应非洲、南美及中东的经销商与修理厂。",
-      ctaView:"查看产品目录 ↗", ctaQuote:"申请报价", stat1k:"在列零件号", stat2k:"发货前检查", stat3k:"报价响应",
+      ctaView:"查看产品目录 ↗", ctaQuote:"申请报价", stat1k:"在列零件号", stat2k:"发货前检查", stat3k:"报价响应", stat4k:"支持语言",
       tbDrawingTitle:"图纸名称", tbDrawingVal:"共轨喷油器目录", tbDwg:"图号", tbRev:"版本", tbSupplier:"供应商",
       idx1:"01 — 产品目录", h2cat:"零件号索引", catSub:"按零件号搜索、按系列前缀筛选，再把型号加入询价清单。",
       gateL:"受限视图", gateH:"打开零件号索引", gateP:"此处隐藏了 102 个在列零件号。打开产品目录即可搜索、筛选并生成询价清单。", gateBtn:"打开产品目录 ↗",
-      searchPh:"按零件号搜索", hideCat:"收起产品目录", shownSuffix:"/ 共 102 个参考号", allModels:"全部型号",
+      searchPh:"按零件号搜索，如 0 445 110 011", hideCat:"收起产品目录", shownSuffix:"/ 共 102 个参考号", allModels:"全部型号",
+      browseTag:"按系列前缀浏览", brandTag:"按品牌交叉参考",
+      specOpen:"规格档案 +", specClose:"收起规格 −", spSeries:"系列", spSystem:"系统", spFit:"适配机型", spPhoto:"图片", spVerify:"请发旧喷油器上的刻印，我们为您确认", spReal:"产品实拍",
+      noBrandTitle:"该品牌型号暂未列入在线目录", noBrandBtn:"发编号给我们做交叉参考 ↗",
       noResult:"无匹配参考号。<b>把您的编号发给我们</b>——实际可供型号多于目录所列。", add:"+ 加入询价", added:"✓ 已加入",
       idx2:"02 — 系列", h2series:"覆盖广泛，一站采购。", seriesSub:"我们的喷油器覆盖多个常用系列，欢迎混批试单。",
       seriesP1:"我们的喷油器覆盖多种柴油应用场景，供应 100 多个零件号，经销商和修理厂可在同一订单中混批组合。",
@@ -587,11 +651,14 @@
       brandSub:"SISTEMAS DE INYECCIÓN", nCat:"Catálogo", nSeries:"Serie", nInspect:"Inspección", nOrder:"Pedido", nNews:"Noticias", nCompany:"Empresa", nEnquiry:"Consulta",
       eyebrow:"Catálogo técnico &nbsp;/&nbsp; Rev. 05 &nbsp;/&nbsp; 2026", h1a:"DIESEL", h1b:"Common Rail", h1c:"Inyectores",
       lead:"Componentes de precisión de inyección diésel. <b>102 referencias</b>, verificadas una a una con su grabado — para distribuidores y talleres de África, América del Sur y Oriente Medio.",
-      ctaView:"Ver catálogo ↗", ctaQuote:"Solicitar cotización", stat1k:"Referencias listadas", stat2k:"Revisado antes del envío", stat3k:"Respuesta de cotización",
+      ctaView:"Ver catálogo ↗", ctaQuote:"Solicitar cotización", stat1k:"Referencias listadas", stat2k:"Revisado antes del envío", stat3k:"Respuesta de cotización", stat4k:"Idiomas disponibles",
       tbDrawingTitle:"Título del plano", tbDrawingVal:"Catálogo de inyectores common rail", tbDwg:"N.º plano", tbRev:"Revisión", tbSupplier:"Proveedor",
       idx1:"01 — Catálogo", h2cat:"Índice de referencias", catSub:"Busque por referencia, filtre por serie y añada modelos a su consulta.",
       gateL:"Vista restringida", gateH:"Abrir el índice de referencias", gateP:"Aquí se ocultan las 102 referencias listadas. Abra el catálogo para buscar, filtrar y preparar su consulta.", gateBtn:"Abrir catálogo ↗",
-      searchPh:"Buscar por referencia", hideCat:"Ocultar catálogo", shownSuffix:"de 102 referencias", allModels:"Todos los modelos",
+      searchPh:"Buscar por referencia, p. ej. 0 445 110 011", hideCat:"Ocultar catálogo", shownSuffix:"de 102 referencias", allModels:"Todos los modelos",
+      browseTag:"Explorar por prefijo de serie", brandTag:"Equivalencias por marca",
+      specOpen:"Ficha técnica +", specClose:"Cerrar ficha −", spSeries:"Serie", spSystem:"Sistema", spFit:"Aplicación", spPhoto:"Foto", spVerify:"Confirme con nosotros — envíe el grabado del inyector usado", spReal:"Foto real del producto",
+      noBrandTitle:"Aún no listado en el catálogo online", noBrandBtn:"Envíenos su número para verificar equivalencias ↗",
       noResult:"Sin coincidencias. <b>Envíenos su número</b> — hay más referencias disponibles.", add:"+ Añadir a la consulta", added:"✓ Añadido",
       idx2:"02 — Serie", h2series:"Amplia cobertura. Un solo proveedor.", seriesSub:"Nuestra gama cubre series muy utilizadas. Aceptamos pedidos de prueba mixtos.",
       seriesP1:"Nuestra gama cubre una amplia variedad de aplicaciones diésel. Ofrecemos más de 100 referencias para que distribuidores y talleres combinen modelos en un solo pedido.",
@@ -619,11 +686,14 @@
       brandSub:"SYSTÈMES D'INJECTION", nCat:"Catalogue", nSeries:"Série", nInspect:"Contrôle", nOrder:"Commande", nNews:"Actualités", nCompany:"Entreprise", nEnquiry:"Demande",
       eyebrow:"Catalogue technique &nbsp;/&nbsp; Rév. 05 &nbsp;/&nbsp; 2026", h1a:"DIESEL", h1b:"Common Rail", h1c:"Injecteurs",
       lead:"Composants de précision d'injection diesel. <b>102 références</b>, vérifiées une à une avec leur gravure — pour distributeurs et ateliers d'Afrique, d'Amérique du Sud et du Moyen-Orient.",
-      ctaView:"Voir le catalogue ↗", ctaQuote:"Demander un devis", stat1k:"Références listées", stat2k:"Contrôlé avant expédition", stat3k:"Réponse sous 24 h",
+      ctaView:"Voir le catalogue ↗", ctaQuote:"Demander un devis", stat1k:"Références listées", stat2k:"Contrôlé avant expédition", stat3k:"Réponse sous 24 h", stat4k:"Langues proposées",
       tbDrawingTitle:"Titre du plan", tbDrawingVal:"Catalogue d'injecteurs common rail", tbDwg:"N° de plan", tbRev:"Révision", tbSupplier:"Fournisseur",
       idx1:"01 — Catalogue", h2cat:"Index des références", catSub:"Recherchez par référence, filtrez par série, puis ajoutez des modèles à votre demande.",
       gateL:"Vue restreinte", gateH:"Ouvrir l'index des références", gateP:"Les 102 références listées sont masquées ici. Ouvrez le catalogue pour rechercher, filtrer et préparer votre demande.", gateBtn:"Ouvrir le catalogue ↗",
-      searchPh:"Rechercher par référence", hideCat:"Masquer le catalogue", shownSuffix:"sur 102 références", allModels:"Tous les modèles",
+      searchPh:"Rechercher par référence, ex. 0 445 110 011", hideCat:"Masquer le catalogue", shownSuffix:"sur 102 références", allModels:"Tous les modèles",
+      browseTag:"Parcourir par préfixe de série", brandTag:"Équivalences par marque",
+      specOpen:"Fiche technique +", specClose:"Fermer la fiche −", spSeries:"Série", spSystem:"Système", spFit:"Application", spPhoto:"Photo", spVerify:"Confirmez avec nous — envoyez le gravure de l'ancien injecteur", spReal:"Photo réelle du produit",
+      noBrandTitle:"Pas encore listé dans le catalogue en ligne", noBrandBtn:"Envoyez-nous votre numéro pour vérification ↗",
       noResult:"Aucune correspondance. <b>Envoyez-nous votre numéro</b> — d'autres références sont disponibles.", add:"+ Ajouter à la demande", added:"✓ Ajouté",
       idx2:"02 — Série", h2series:"Large couverture. Un seul fournisseur.", seriesSub:"Notre gamme couvre des séries très utilisées. Commandes d'essai mixtes bienvenues.",
       seriesP1:"Notre gamme couvre de nombreuses applications diesel. Nous fournissons plus de 100 références pour que distributeurs et ateliers combinent les modèles en une seule commande.",
@@ -659,7 +729,7 @@
     document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
     document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
     document.querySelectorAll('#langSwitch button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
-    buildChips(); renderNews(); render();
+    buildCats(); renderNews(); render();
     track('language_change', { language: lang });
   }
 
@@ -678,30 +748,96 @@
   document.getElementById('hideCat').addEventListener('click', hideCatalog);
 
   // ---------- Catalog core ----------
-  const grid=document.getElementById('grid'), chips=document.getElementById('chips'),
-        search=document.getElementById('search'), shown=document.getElementById('shown'),
-        cartbar=document.getElementById('cartbar'), cartn=document.getElementById('cartn');
-  const cart=new Set(); let group='ALL';
+  const grid=document.getElementById('grid'), cats=document.getElementById('cats'),
+        brandsEl=document.getElementById('brands'), search=document.getElementById('search'),
+        shown=document.getElementById('shown'), cartbar=document.getElementById('cartbar'),
+        cartn=document.getElementById('cartn');
+  const cart=new Set(); let group='ALL', brand='ALL';
   const groups=[...new Set(MODELS.map(m=>m.slice(0,8)))].sort();
-  function buildChips(){
-    chips.innerHTML=['ALL',...groups].map(g=>
-      `<button class="chip ${g===group?'active':''}" data-g="${g}">${g==='ALL'?t('allModels'):g+'xx'}</button>`).join('');
-    chips.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{group=c.dataset.g;buildChips();render()});
+  // Brand matching is indicative only — we never claim stock we cannot verify.
+  const BRAND_PREFIX={
+    BOSCH:/^044/,
+    DELPHI:/^(284|R\d|93)/i,
+    DENSO:/^(095000|23670|23650)/,
+    CUMMINS:/^(526|492|49)/,
+    CAT:/^(10R|32B|173|20R)/i,
+    YANMAR:/^(719|4TNV|129)/i
+  };
+  const norm=s=>String(s).toLowerCase().replace(/[^0-9a-z]/g,'');
+
+  function buildCats(){
+    const count=g=>g==='ALL'?MODELS.length:MODELS.filter(m=>m.slice(0,8)===g).length;
+    cats.innerHTML=['ALL',...groups].map(g=>
+      `<button type="button" data-g="${g}" class="${g===group?'active':''}"><b>${count(g)}</b>${g==='ALL'?t('allModels'):g+'xx'}</button>`).join('');
+    cats.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+      group=b.dataset.g; buildCats(); render(); track('filter_series',{series:group});
+    });
+    brandsEl.querySelectorAll('button').forEach(b=>{
+      b.classList.toggle('active',b.dataset.brand===brand);
+      b.onclick=()=>{
+        brand = brand===b.dataset.brand ? 'ALL' : b.dataset.brand;
+        brandsEl.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.brand===brand));
+        render(); track('filter_brand',{brand:brand});
+      };
+    });
   }
   function visible(){
-    const q=search.value.trim().toLowerCase();
-    return MODELS.filter(m=>(!q||m.includes(q))&&(group==='ALL'||m.slice(0,8)===group));
+    const q=norm(search.value);
+    return MODELS.filter(m=>{
+      const okQ=!q||norm(m).includes(q);
+      const okG=group==='ALL'||m.slice(0,8)===group;
+      const okB=brand==='ALL'||(BRAND_PREFIX[brand]&&BRAND_PREFIX[brand].test(m));
+      return okQ&&okG&&okB;
+    });
   }
   function render(){
     if (catalogEl.classList.contains('catalog-locked')) return;
     const list=visible(); shown.textContent=list.length;
-    if(!list.length){grid.innerHTML='<div class="noresult">'+t('noResult')+'</div>';return}
+    if(!list.length){
+      grid.innerHTML = brand!=='ALL'
+        ? '<div class="noresult"><b>'+t('noBrandTitle')+'</b><br><button type="button" class="add" id="brandAsk" style="margin-top:16px">'+t('noBrandBtn')+'</button></div>'
+        : '<div class="noresult">'+t('noResult')+'</div>';
+      const ask=document.getElementById('brandAsk');
+      if(ask) ask.onclick=()=>{document.getElementById('pn').value=brand+' common rail injector — please cross-reference';document.getElementById('inquiry').scrollIntoView({behavior:'smooth'});track('brand_enquiry',{brand:brand})};
+      return;
+    }
     grid.innerHTML=list.map(m=>`
       <article class="card ${cart.has(m)?'added':''}">
         <div class="thumb" onclick="zoom('${m}')"><img src="images_jpg/${m}.jpg${SHARE_Q}" alt="Injector ${m}" loading="lazy"><span class="ref">REF</span></div>
-        <div class="meta"><div class="pn">${m}</div><button class="add" onclick="pick('${m}',this)">${cart.has(m)?t('added'):t('add')}</button></div>
+        <div class="meta">
+          <div class="pn">${m}</div>
+          <button class="add" onclick="pick('${m}',this)">${cart.has(m)?t('added'):t('add')}</button>
+          <button class="sp-btn" type="button" onclick="toggleSpec('${m}',this)">${t('specOpen')}</button>
+        </div>
+        <div class="spec" id="spec-${m}">
+          <img class="spimg" src="images_jpg/${m}.jpg${SHARE_Q}" alt="${m}" onclick="zoom('${m}')">
+          <div class="sptable">
+            <div class="row"><span class="k">${t('modelLabel')}</span><span class="v hi">${m}</span></div>
+            <div class="row"><span class="k">${t('spSeries')}</span><span class="v">${m.slice(0,8)}xx</span></div>
+            <div class="row"><span class="k">${t('spSystem')}</span><span class="v">Common Rail</span></div>
+            <div class="row"><span class="k">${t('spFit')}</span><span class="v">${t('spVerify')}</span></div>
+            <div class="row"><span class="k">${t('spPhoto')}</span><span class="v">${t('spReal')}</span></div>
+          </div>
+          <div class="spacts">
+            <button type="button" onclick="addOnly('${m}',this)" ${cart.has(m)?'disabled':''}>${cart.has(m)?t('added'):t('add')}</button>
+            <a href="https://wa.me/8619137180477?text=${encodeURIComponent('Hello, please confirm this injector and quote it:\n'+m+'\nQuantity:')}" target="_blank" rel="noopener">${t('cartWa')}</a>
+          </div>
+        </div>
       </article>`).join('');
   }
+  window.toggleSpec=(m,btn)=>{
+    const card=btn.closest('.card'), open=card.classList.toggle('open');
+    btn.textContent=open?t('specClose'):t('specOpen');
+    if(open) track('view_spec',{model:m});
+  };
+  window.addOnly=(m,btn)=>{
+    if(cart.has(m)) return;
+    cart.add(m); track('add_to_inquiry',{model:m});
+    const card=btn.closest('.card'), add=card.querySelector('.add');
+    add.textContent=t('added'); card.classList.add('added');
+    btn.textContent=t('added'); btn.disabled=true;
+    cartn.textContent=cart.size; cartbar.classList.toggle('show',cart.size>0); inquiryLinks();
+  };
   window.pick=(m,btn)=>{
     if(cart.has(m)){cart.delete(m);btn.textContent=t('add')}else{cart.add(m);btn.textContent=t('added');track('add_to_inquiry',{model:m})}
     btn.closest('.card').classList.toggle('added',cart.has(m));
@@ -750,7 +886,7 @@
   // ---------- Init ----------
   let savedLang = params.get('lang') || 'en';
   if (!I18N[savedLang]) { try { savedLang = localStorage.getItem('zjhs-lang') || 'en'; } catch (e) { savedLang = 'en'; } }
-  buildChips(); renderNews(); render(); inquiryLinks();
+  buildCats(); renderNews(); render(); inquiryLinks();
   applyLang(I18N[savedLang] ? savedLang : 'en');
   document.querySelectorAll('#langSwitch button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
   if (location.hash === '#catalog') openCatalog(false);
