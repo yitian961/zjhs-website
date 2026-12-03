@@ -1,3 +1,5 @@
 images/
 *.png
+!assets/favicon-*.png
+!assets/logo-square.png
 .wbapp_*.genie
