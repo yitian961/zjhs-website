@@ -25,10 +25,13 @@
   .header-inner { max-width: 1200px; margin: 0 auto; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
   .logo { font-size: 1.15rem; font-weight: 700; letter-spacing: .5px; white-space: nowrap; }
   .logo span { color: var(--accent); }
-  .nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  .nav { display: flex; gap: 16px; flex-wrap: wrap; }
   .nav a { color: rgba(255,255,255,.85); text-decoration: none; font-size: .88rem; font-weight: 600; transition: color .15s; white-space: nowrap; }
   .nav a:hover { color: var(--accent); }
   .header-wa { display: inline-block; padding: 8px 16px; background: var(--green); color: #fff; border-radius: 7px; text-decoration: none; font-size: .85rem; font-weight: 700; white-space: nowrap; }
+  .lang-switch { display: flex; gap: 3px; background: rgba(255,255,255,.08); padding: 3px; border-radius: 8px; }
+  .lang-switch button { background: transparent; border: none; color: rgba(255,255,255,.7); font-size: .75rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; cursor: pointer; }
+  .lang-switch button.active { background: var(--accent); color: #1a2332; }
 
   /* Hero */
   .hero { background: linear-gradient(135deg, #1a2332 0%, #2c3a52 60%, #3d4f6e 100%); color: #fff; text-align: center; padding: 74px 24px 60px; }
@@ -95,7 +98,7 @@
   .about-box { background: var(--light); border-radius: 14px; padding: 32px; max-width: 880px; margin: 0 auto; font-size: .95rem; color: #555; }
   .about-box p { margin-bottom: 12px; }
   .faq { max-width: 880px; margin: 0 auto; }
-  .faq details { background: var(--light); border-radius: 10px; margin-bottom: 12px; padding: 16px 20px; }
+  .faq details { background: #fff; border-radius: 10px; margin-bottom: 12px; padding: 16px 20px; }
   .faq summary { cursor: pointer; font-weight: 700; color: var(--dark); }
   .faq p { margin-top: 10px; color: var(--muted); font-size: .92rem; }
 
@@ -109,6 +112,34 @@
   .step .n { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #1a2332; display: flex; align-items: center; justify-content: center; font-weight: 800; }
   .step h3 { font-size: 1rem; margin: 12px 0 8px; color: var(--dark); }
   .step p { font-size: .88rem; color: var(--muted); }
+
+  /* News */
+  .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; max-width: 1100px; margin: 0 auto; }
+  .news-card { background: #fff; border: 1px solid #eceef1; border-radius: 12px; padding: 24px; cursor: pointer; transition: transform .18s, box-shadow .18s; border-top: 3px solid var(--accent); }
+  .news-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+  .news-date { font-size: .78rem; color: var(--muted); font-family: Consolas, monospace; }
+  .news-cat { display: inline-block; margin-left: 8px; padding: 2px 8px; background: rgba(200,164,77,.15); color: var(--accent-dark); border-radius: 20px; font-size: .72rem; font-weight: 700; }
+  .news-card h3 { font-size: 1.02rem; color: var(--dark); margin: 10px 0 8px; }
+  .news-card p { font-size: .88rem; color: var(--muted); }
+  .news-more { margin-top: 14px; color: var(--accent-dark); font-size: .82rem; font-weight: 700; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(10,14,22,.75); z-index: 210; justify-content: center; align-items: center; padding: 24px; }
+  .modal.active { display: flex; }
+  .modal-box { background: #fff; max-width: 680px; width: 100%; max-height: 85vh; overflow: auto; border-radius: 14px; padding: 34px; position: relative; }
+  .modal-close { position: absolute; top: 12px; right: 18px; background: none; border: none; font-size: 2rem; color: var(--muted); cursor: pointer; line-height: 1; }
+  .modal-box h3 { color: var(--dark); margin: 10px 0 18px; font-size: 1.3rem; }
+  .modal-box p { margin-bottom: 14px; color: #555; font-size: .95rem; }
+
+  /* Inquiry form */
+  .inquiry-form { max-width: 780px; margin: 0 auto; background: #fff; border: 1px solid #eceef1; border-radius: 14px; padding: 32px; }
+  .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .form-grid .full { grid-column: 1 / -1; }
+  .form-grid label { display: block; font-size: .85rem; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+  .form-grid input, .form-grid textarea { width: 100%; padding: 11px 12px; border: 1px solid #dfe3e8; border-radius: 8px; font-size: .95rem; font-family: inherit; outline: none; transition: border-color .15s; }
+  .form-grid input:focus, .form-grid textarea:focus { border-color: var(--accent); }
+  .form-grid textarea { min-height: 100px; resize: vertical; }
+  .form-submit { margin-top: 22px; padding: 14px 36px; border: none; border-radius: 9px; background: var(--accent); color: #1a2332; font-size: 1rem; font-weight: 800; cursor: pointer; }
+  .form-submit:hover { background: var(--accent-dark); color: #fff; }
+  .form-note { margin-top: 14px; font-size: .82rem; color: var(--muted); }
 
   /* Contact */
   .contact-wrap { background: var(--dark); color: #fff; border-radius: 16px; padding: 48px 32px; text-align: center; }
@@ -135,12 +166,14 @@
   @media (max-width: 760px) {
     .header-inner { justify-content: center; text-align: center; }
     .nav { justify-content: center; gap: 12px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-grid .full { grid-column: auto; }
   }
   @media (max-width: 640px) {
     .hero h1 { font-size: 1.5rem; }
     .hero-stats { gap: 28px; }
     .cart-inner { justify-content: center; }
-    .series-box { padding: 24px 20px; }
+    .series-box, .inquiry-form, .modal-box { padding: 24px 18px; }
   }
 </style>
 </head>
@@ -150,38 +183,45 @@
   <div class="header-inner">
     <div class="logo">ZJHS <span>AUTO PARTS</span></div>
     <nav class="nav">
-      <a href="#home">Home</a>
-      <a href="#products">Products</a>
-      <a href="#series">Series</a>
-      <a href="#quality">Quality</a>
-      <a href="#about">About</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contact">Contact</a>
+      <a href="#home" data-i18n="nHome">Home</a>
+      <a href="#products" data-i18n="nProducts">Products</a>
+      <a href="#series" data-i18n="nSeries">Series</a>
+      <a href="#quality" data-i18n="nQuality">Quality</a>
+      <a href="#about" data-i18n="nAbout">About</a>
+      <a href="#faq" data-i18n="nFaq">FAQ</a>
+      <a href="#news" data-i18n="nNews">News</a>
+      <a href="#inquiry" data-i18n="nContact">Contact</a>
     </nav>
+    <div class="lang-switch" id="langSwitch">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="zh">中文</button>
+      <button type="button" data-lang="es">ES</button>
+      <button type="button" data-lang="fr">FR</button>
+    </div>
     <a class="header-wa" href="https://wa.me/8619137180477" target="_blank" rel="noopener">💬 WhatsApp</a>
   </div>
 </header>
 
 <div class="hero" id="home">
-  <h1>Diesel <em>Common Rail Injectors</em><br>0445110 Series Specialist</h1>
-  <p>Professional supplier of diesel common rail injection parts. Wide coverage of 0445110 series injector models, stable quality, fast response for distributors and repair shops worldwide.</p>
+  <h1 data-i18n-html="heroTitle">Diesel <em>Common Rail Injectors</em><br>0445110 Series Specialist</h1>
+  <p data-i18n="heroSub">Professional supplier of diesel common rail injection parts. Wide coverage of 0445110 series injector models, stable quality, fast response for distributors and repair shops worldwide.</p>
   <div class="hero-cta">
-    <a class="primary" href="#products">Browse Catalog</a>
-    <a class="ghost" href="#contact">Send an Inquiry</a>
+    <a class="primary" href="#products" data-i18n="heroBrowse">Browse Catalog</a>
+    <a class="ghost" href="#inquiry" data-i18n="heroInquiry">Send an Inquiry</a>
   </div>
   <div class="hero-stats">
-    <div class="stat"><div class="num">100+</div><div class="label">Models</div></div>
-    <div class="stat"><div class="num">100%</div><div class="label">Checked Before Shipment</div></div>
-    <div class="stat"><div class="num">24h</div><div class="label">Quote Response</div></div>
+    <div class="stat"><div class="num">100+</div><div class="label" data-i18n="statModels">Models</div></div>
+    <div class="stat"><div class="num">100%</div><div class="label" data-i18n="statChecked">Checked Before Shipment</div></div>
+    <div class="stat"><div class="num">24h</div><div class="label" data-i18n="statResponse">Quote Response</div></div>
   </div>
-  <span class="version">Catalog v3.0 · Updated 2026-12-03</span>
+  <span class="version" data-i18n="versionLine">Catalog v4.0 · Updated 2026-12-03</span>
 </div>
 
 <section id="products">
-  <h2 class="section-title">Product Catalog</h2>
-  <p class="section-sub">Search by model, pick a series, then add models to your inquiry list</p>
+  <h2 class="section-title" data-i18n="pTitle">Product Catalog</h2>
+  <p class="section-sub" data-i18n="pSub">Search by model, pick a series, then add models to your inquiry list</p>
   <div class="search-box">
-    <input type="text" id="search" placeholder="Search model, e.g. 0445110072" autocomplete="off">
+    <input type="text" id="search" data-i18n-ph="pSearchPh" placeholder="Search model, e.g. 0445110072" autocomplete="off">
   </div>
   <div class="filters" id="filters"></div>
   <div class="grid" id="grid"></div>
@@ -189,11 +229,11 @@
 
 <section class="alt" id="series">
   <div class="inner">
-    <h2 class="section-title">The 0445110 Series</h2>
-    <p class="section-sub">One series, wide part-number coverage</p>
+    <h2 class="section-title" data-i18n="sTitle">The 0445110 Series</h2>
+    <p class="section-sub" data-i18n="sSub">One series, wide part-number coverage</p>
     <div class="series-box">
-      <p>The 0445110 series is a widely used family of diesel common rail injectors. We supply 100+ part numbers in this series, and mixed-model trial orders are welcome for distributors and workshops.</p>
-      <p>Can't find the exact number you need? Send us the number from your old injector, or a clear photo of the part — we will check availability and part-number cross references for you before you order.</p>
+      <p data-i18n="sP1">The 0445110 series is a widely used family of diesel common rail injectors. We supply 100+ part numbers in this series, and mixed-model trial orders are welcome for distributors and workshops.</p>
+      <p data-i18n="sP2">Cannot find the exact number you need? Send us the number from your old injector, or a clear photo of the part — we will check availability and part-number cross references for you before you order.</p>
       <div class="series-tags">
         <span>04451100xx</span><span>04451101xx</span><span>04451102xx</span><span>04451103xx</span><span>04451104xx</span>
       </div>
@@ -202,67 +242,98 @@
 </section>
 
 <section id="quality">
-  <h2 class="section-title">Quality Control</h2>
-  <p class="section-sub">What we check before your order leaves</p>
+  <h2 class="section-title" data-i18n="qTitle">Quality Control</h2>
+  <p class="section-sub" data-i18n="qSub">What we check before your order leaves</p>
   <div class="features">
-    <div class="feature"><div class="icon">🔢</div><h3>Part Number Check</h3><p>We verify the part number marking matches the model you ordered.</p></div>
-    <div class="feature"><div class="icon">🔍</div><h3>Appearance Check</h3><p>Each injector's outer appearance and finish are inspected before packing.</p></div>
-    <div class="feature"><div class="icon">📦</div><h3>Packing Check</h3><p>Secure packing so your parts arrive in good condition.</p></div>
-    <div class="feature"><div class="icon">🧾</div><h3>Order Accuracy</h3><p>Models and quantities are confirmed against your order list before dispatch.</p></div>
+    <div class="feature"><div class="icon">🔢</div><h3 data-i18n="q1t">Part Number Check</h3><p data-i18n="q1d">We verify the part number marking matches the model you ordered.</p></div>
+    <div class="feature"><div class="icon">🔍</div><h3 data-i18n="q2t">Appearance Check</h3><p data-i18n="q2d">Each injector outer appearance and finish are inspected before packing.</p></div>
+    <div class="feature"><div class="icon">📦</div><h3 data-i18n="q3t">Packing Check</h3><p data-i18n="q3d">Secure packing so your parts arrive in good condition.</p></div>
+    <div class="feature"><div class="icon">🧾</div><h3 data-i18n="q4t">Order Accuracy</h3><p data-i18n="q4d">Models and quantities are confirmed against your order list before dispatch.</p></div>
   </div>
 </section>
 
 <section class="alt" id="process">
   <div class="inner">
-    <h2 class="section-title">How to Order</h2>
-    <p class="section-sub">Four simple steps from inquiry to shipment</p>
+    <h2 class="section-title" data-i18n="prTitle">How to Order</h2>
+    <p class="section-sub" data-i18n="prSub">Four simple steps from inquiry to shipment</p>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Send Your List</h3><p>Tell us the model numbers, or send a photo of your old injector.</p></div>
-      <div class="step"><div class="n">2</div><h3>We Confirm</h3><p>We check part numbers and confirm availability with you.</p></div>
-      <div class="step"><div class="n">3</div><h3>Get a Quote</h3><p>We send pricing and shipping options for your quantity.</p></div>
-      <div class="step"><div class="n">4</div><h3>Shipment</h3><p>After confirmation, we arrange delivery to your country.</p></div>
+      <div class="step"><div class="n">1</div><h3 data-i18n="pr1t">Send Your List</h3><p data-i18n="pr1d">Tell us the model numbers, or send a photo of your old injector.</p></div>
+      <div class="step"><div class="n">2</div><h3 data-i18n="pr2t">We Confirm</h3><p data-i18n="pr2d">We check part numbers and confirm availability with you.</p></div>
+      <div class="step"><div class="n">3</div><h3 data-i18n="pr3t">Get a Quote</h3><p data-i18n="pr3d">We send pricing and shipping options for your quantity.</p></div>
+      <div class="step"><div class="n">4</div><h3 data-i18n="pr4t">Shipment</h3><p data-i18n="pr4d">After confirmation, we arrange delivery to your country.</p></div>
     </div>
   </div>
 </section>
 
 <section id="about">
-  <h2 class="section-title">Why Choose Us</h2>
-  <p class="section-sub">Your reliable partner for diesel injection parts</p>
+  <h2 class="section-title" data-i18n="aTitle">Why Choose Us</h2>
+  <p class="section-sub" data-i18n="aSub">Your reliable partner for diesel injection parts</p>
   <div class="features">
-    <div class="feature"><div class="icon">📦</div><h3>Full Series Stock</h3><p>100+ models of 0445110 series injectors available, mixed orders welcome.</p></div>
-    <div class="feature"><div class="icon">🔧</div><h3>Quality Controlled</h3><p>Every injector is checked before shipment to ensure stable performance.</p></div>
-    <div class="feature"><div class="icon">🌍</div><h3>Global Shipping</h3><p>Experienced in shipping to Africa, South America, Middle East and more.</p></div>
-    <div class="feature"><div class="icon">💬</div><h3>Fast Response</h3><p>Quote within 24 hours. Cross-reference support for your orders.</p></div>
+    <div class="feature"><div class="icon">📦</div><h3 data-i18n="a1t">Full Series Stock</h3><p data-i18n="a1d">100+ models of 0445110 series injectors available, mixed orders welcome.</p></div>
+    <div class="feature"><div class="icon">🔧</div><h3 data-i18n="a2t">Quality Controlled</h3><p data-i18n="a2d">Every injector is checked before shipment to ensure stable performance.</p></div>
+    <div class="feature"><div class="icon">🌍</div><h3 data-i18n="a3t">Global Shipping</h3><p data-i18n="a3d">Experienced in shipping to Africa, South America, Middle East and more.</p></div>
+    <div class="feature"><div class="icon">💬</div><h3 data-i18n="a4t">Fast Response</h3><p data-i18n="a4d">Quote within 24 hours. Cross-reference support for your orders.</p></div>
   </div>
   <div class="about-box" style="margin-top:28px">
-    <h3 style="text-align:center;color:var(--dark);margin-bottom:14px">About Henan Zhongjin Hongsheng Trading Co., Ltd.</h3>
-    <p>We are a trading company based in Henan, China, specializing in diesel fuel injection parts — common rail injectors, nozzles and related components. Our 0445110 series catalog covers 100+ models for a wide range of diesel vehicles.</p>
-    <p>We work with distributors, workshops and importers across Africa, South America and other markets. Mixed-model trial orders are welcome, and we support customers with part-number cross references before ordering.</p>
-    <p>Not sure which injector fits your vehicle? Send us a photo of your old part and its number — we will verify it for you.</p>
+    <h3 style="text-align:center;color:var(--dark);margin-bottom:14px" data-i18n="aboutTitle">About Henan Zhongjin Hongsheng Trading Co., Ltd.</h3>
+    <p data-i18n="aboutP1">We are a trading company based in Henan, China, specializing in diesel fuel injection parts — common rail injectors, nozzles and related components. Our 0445110 series catalog covers 100+ models for a wide range of diesel vehicles.</p>
+    <p data-i18n="aboutP2">We work with distributors, workshops and importers across Africa, South America and other markets. Mixed-model trial orders are welcome, and we support customers with part-number cross references before ordering.</p>
+    <p data-i18n="aboutP3">Not sure which injector fits your vehicle? Send us a photo of your old part and its number — we will verify it for you.</p>
   </div>
 </section>
 
 <section class="alt" id="faq">
   <div class="inner">
-    <h2 class="section-title">FAQ</h2>
-    <p class="section-sub">Quick answers before you inquire</p>
+    <h2 class="section-title" data-i18n="fTitle">FAQ</h2>
+    <p class="section-sub" data-i18n="fSub">Quick answers before you inquire</p>
     <div class="faq">
-      <details><summary>How do I know which injector fits my vehicle?</summary><p>Send us the part number from your old injector, or a clear photo of it. We will confirm compatibility before you place an order.</p></details>
-      <details><summary>Can I order a small quantity to test the market?</summary><p>Yes. Mixed-model trial orders are welcome. Tell us the models and quantities you need and we will quote accordingly.</p></details>
-      <details><summary>Which payment terms do you accept?</summary><p>Please contact us to confirm the payment method for your order. We will provide full details in the proforma invoice.</p></details>
-      <details><summary>Do you ship to Africa and South America?</summary><p>Yes. We have experience shipping to Africa, South America and other markets. Send us your country and order size and we will advise the shipping option.</p></details>
-      <details><summary>How do I get a quotation?</summary><p>Add the models you need to your inquiry list and send it via WhatsApp, or send us the list by email. We reply within 24 hours.</p></details>
+      <details><summary data-i18n="f1q">How do I know which injector fits my vehicle?</summary><p data-i18n="f1a">Send us the part number from your old injector, or a clear photo of it. We will confirm compatibility before you place an order.</p></details>
+      <details><summary data-i18n="f2q">Can I order a small quantity to test the market?</summary><p data-i18n="f2a">Yes. Mixed-model trial orders are welcome. Tell us the models and quantities you need and we will quote accordingly.</p></details>
+      <details><summary data-i18n="f3q">Which payment terms do you accept?</summary><p data-i18n="f3a">Please contact us to confirm the payment method for your order. We will provide full details in the proforma invoice.</p></details>
+      <details><summary data-i18n="f4q">Do you ship to Africa and South America?</summary><p data-i18n="f4a">Yes. We have experience shipping to Africa, South America and other markets. Send us your country and order size and we will advise the shipping option.</p></details>
+      <details><summary data-i18n="f5q">How do I get a quotation?</summary><p data-i18n="f5a">Add the models you need to your inquiry list and send it via WhatsApp, or use the inquiry form below. We reply within 24 hours.</p></details>
     </div>
+  </div>
+</section>
+
+<section id="news">
+  <h2 class="section-title" data-i18n="nwTitle">News &amp; Updates</h2>
+  <p class="section-sub" data-i18n="nwSub">Catalog changes, shipping notes and practical guides</p>
+  <div class="news-grid" id="newsGrid"></div>
+</section>
+
+<section class="alt" id="inquiry">
+  <div class="inner">
+    <h2 class="section-title" data-i18n="iTitle">Send an Inquiry</h2>
+    <p class="section-sub" data-i18n="iSub">Fill the form and we will get back to you within 24 hours</p>
+    <form class="inquiry-form" id="inquiryForm" name="inquiry" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/thanks.html">
+      <input type="hidden" name="form-name" value="inquiry">
+      <input type="hidden" name="lead_source" id="leadSource">
+      <input type="hidden" name="first_search" id="leadSearch">
+      <p hidden><label data-i18n="botLabel">Do not fill this out:</label><input name="bot-field"></p>
+      <div class="form-grid">
+        <div><label for="fName" data-i18n="iName">Your name *</label><input type="text" id="fName" name="name" required></div>
+        <div><label for="fCompany" data-i18n="iCompany">Company (optional)</label><input type="text" id="fCompany" name="company"></div>
+        <div><label for="fCountry" data-i18n="iCountry">Country *</label><input type="text" id="fCountry" name="country" required></div>
+        <div><label for="fEmail" data-i18n="iEmail">Email *</label><input type="email" id="fEmail" name="email" required></div>
+        <div class="full"><label for="fWhatsapp" data-i18n="iWhatsapp">WhatsApp / Phone</label><input type="text" id="fWhatsapp" name="whatsapp"></div>
+        <div class="full"><label for="fModels" data-i18n="iModels">Model numbers *</label><textarea id="fModels" name="models" data-i18n-ph="iModelsPh" placeholder="e.g. 0445110072, 0445110254" required></textarea></div>
+        <div><label for="fQty" data-i18n="iQty">Quantity</label><input type="text" id="fQty" name="quantity" data-i18n-ph="iQtyPh" placeholder="e.g. 20 pcs"></div>
+        <div><label for="fMessage" data-i18n="iMessage">Message (optional)</label><input type="text" id="fMessage" name="message" data-i18n-ph="iMessagePh" placeholder="Tell us your requirements or questions"></div>
+      </div>
+      <button class="form-submit" type="submit" data-i18n="iSubmit">Send Inquiry</button>
+      <p class="form-note" data-i18n="iNote">We usually reply within 24 hours. Your details are only used to answer your inquiry.</p>
+    </form>
   </div>
 </section>
 
 <section id="contact">
   <div class="contact-wrap">
-    <h2>Get a Quote Today</h2>
-    <p>Send us your model list — we will reply with best offer within 24 hours.</p>
+    <h2 data-i18n="cTitle">Get a Quote Today</h2>
+    <p data-i18n="cSub">Send us your model list — we will reply with best offer within 24 hours.</p>
     <div class="contact-btns">
-      <a class="btn btn-wa" href="https://wa.me/8619137180477?text=Hello%2C%20I%20am%20interested%20in%20your%20common%20rail%20injectors." target="_blank" rel="noopener">WhatsApp Us</a>
-      <a class="btn btn-mail" href="mailto:Ericzhongjin2024@163.com?subject=Inquiry%20for%20Common%20Rail%20Injectors">Email Inquiry</a>
+      <a class="btn btn-wa" href="https://wa.me/8619137180477?text=Hello%2C%20I%20am%20interested%20in%20your%20common%20rail%20injectors." target="_blank" rel="noopener" data-i18n="cWa">WhatsApp Us</a>
+      <a class="btn btn-mail" href="mailto:Ericzhongjin2024@163.com?subject=Inquiry%20for%20Common%20Rail%20Injectors" data-i18n="cMail">Email Inquiry</a>
     </div>
     <div class="contact-info">
       Henan Zhongjin Hongsheng Trading Co., Ltd.<br>
@@ -272,34 +343,297 @@
 </section>
 
 <footer>
-  © 2026 Henan Zhongjin Hongsheng Trading Co., Ltd. · Catalog v3.0 · Updated 2026-12-03<br>
-  <a href="#home">Home</a> · <a href="#products">Products</a> · <a href="#about">About</a> · <a href="#contact">Contact</a>
+  <span data-i18n="footLine">© 2026 Henan Zhongjin Hongsheng Trading Co., Ltd. · Catalog v4.0 · Updated 2026-12-03</span><br>
+  <a href="#home" data-i18n="nHome">Home</a> · <a href="#products" data-i18n="nProducts">Products</a> · <a href="#news" data-i18n="nNews">News</a> · <a href="#about" data-i18n="nAbout">About</a> · <a href="#inquiry" data-i18n="nContact">Contact</a>
 </footer>
 
 <div class="cart-bar" id="cartBar">
   <div class="cart-inner">
-    <div class="cart-count"><b id="cartNum">0</b> model(s) in your inquiry list</div>
+    <div class="cart-count"><b id="cartNum">0</b> <span data-i18n="cartTail">model(s) in your inquiry list</span></div>
     <div class="cart-actions">
-      <a class="cart-btn wa" id="cartWa" href="#" target="_blank" rel="noopener">Send via WhatsApp</a>
-      <a class="cart-btn mail" id="cartMail" href="#">Send via Email</a>
-      <button class="cart-btn clear" onclick="clearCart()">Clear</button>
+      <button class="cart-btn mail" id="cartForm" type="button" data-i18n="cartForm">Fill inquiry form</button>
+      <a class="cart-btn wa" id="cartWa" href="#" target="_blank" rel="noopener" data-i18n="cartWa">Send via WhatsApp</a>
+      <a class="cart-btn mail" id="cartMail" href="#" data-i18n="cartEmail">Send via Email</a>
+      <button class="cart-btn clear" id="cartClear" type="button" data-i18n="cartClear">Clear</button>
     </div>
   </div>
 </div>
 
 <div class="lightbox" id="lightbox">
-  <button class="lb-close" onclick="closeLB()">×</button>
+  <button class="lb-close" id="lbClose" type="button">×</button>
   <img id="lb-img" src="" alt="">
   <div class="lb-model" id="lb-model"></div>
 </div>
 
+<div class="modal" id="newsModal">
+  <div class="modal-box">
+    <button class="modal-close" id="newsClose" type="button">×</button>
+    <div class="news-date" id="ndDate"></div>
+    <h3 id="ndTitle"></h3>
+    <div id="ndBody"></div>
+  </div>
+</div>
+
 <script>
-  // Carry the access code over to every sub-resource request (images / scripts)
+  // Config: paste a free GA4 measurement ID (G-XXXXXXXXXX) to enable visitor analytics.
+  const CONFIG = { GA_MEASUREMENT_ID: '' };
+
   const SHARE_Q = (() => {
     const s = new URLSearchParams(location.search).get('sharecode');
     return s ? '?sharecode=' + encodeURIComponent(s) : '';
   })();
 
+  // ---------- Analytics ----------
+  if (CONFIG.GA_MEASUREMENT_ID) {
+    const gs = document.createElement('script');
+    gs.async = true;
+    gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + CONFIG.GA_MEASUREMENT_ID;
+    document.head.appendChild(gs);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', CONFIG.GA_MEASUREMENT_ID);
+  }
+  function track(name, params) {
+    if (CONFIG.GA_MEASUREMENT_ID && window.gtag) window.gtag('event', name, params || {});
+  }
+
+  // ---------- Translations ----------
+  const I18N = {
+    en: {
+      nHome:"Home", nProducts:"Products", nSeries:"Series", nQuality:"Quality", nAbout:"About", nFaq:"FAQ", nNews:"News", nContact:"Contact",
+      heroTitle:"Diesel <em>Common Rail Injectors</em><br>0445110 Series Specialist",
+      heroSub:"Professional supplier of diesel common rail injection parts. Wide coverage of 0445110 series injector models, stable quality, fast response for distributors and repair shops worldwide.",
+      heroBrowse:"Browse Catalog", heroInquiry:"Send an Inquiry", statModels:"Models", statChecked:"Checked Before Shipment", statResponse:"Quote Response",
+      versionLine:"Catalog v4.0 · Updated 2026-12-03",
+      pTitle:"Product Catalog", pSub:"Search by model, pick a series, then add models to your inquiry list",
+      pSearchPh:"Search model, e.g. 0445110072", noResult:"No matching model found. Contact us — more models available than listed.",
+      add:"+ Add to inquiry", added:"✓ Added", allModels:"All models", cartTail:"model(s) in your inquiry list",
+      cartWa:"Send via WhatsApp", cartEmail:"Send via Email", cartClear:"Clear", cartForm:"Fill inquiry form",
+      sTitle:"The 0445110 Series", sSub:"One series, wide part-number coverage",
+      sP1:"The 0445110 series is a widely used family of diesel common rail injectors. We supply 100+ part numbers in this series, and mixed-model trial orders are welcome for distributors and workshops.",
+      sP2:"Cannot find the exact number you need? Send us the number from your old injector, or a clear photo of the part — we will check availability and part-number cross references for you before you order.",
+      qTitle:"Quality Control", qSub:"What we check before your order leaves",
+      q1t:"Part Number Check", q1d:"We verify the part number marking matches the model you ordered.",
+      q2t:"Appearance Check", q2d:"Each injector outer appearance and finish are inspected before packing.",
+      q3t:"Packing Check", q3d:"Secure packing so your parts arrive in good condition.",
+      q4t:"Order Accuracy", q4d:"Models and quantities are confirmed against your order list before dispatch.",
+      prTitle:"How to Order", prSub:"Four simple steps from inquiry to shipment",
+      pr1t:"Send Your List", pr1d:"Tell us the model numbers, or send a photo of your old injector.",
+      pr2t:"We Confirm", pr2d:"We check part numbers and confirm availability with you.",
+      pr3t:"Get a Quote", pr3d:"We send pricing and shipping options for your quantity.",
+      pr4t:"Shipment", pr4d:"After confirmation, we arrange delivery to your country.",
+      aTitle:"Why Choose Us", aSub:"Your reliable partner for diesel injection parts",
+      a1t:"Full Series Stock", a1d:"100+ models of 0445110 series injectors available, mixed orders welcome.",
+      a2t:"Quality Controlled", a2d:"Every injector is checked before shipment to ensure stable performance.",
+      a3t:"Global Shipping", a3d:"Experienced in shipping to Africa, South America, Middle East and more.",
+      a4t:"Fast Response", a4d:"Quote within 24 hours. Cross-reference support for your orders.",
+      aboutTitle:"About Henan Zhongjin Hongsheng Trading Co., Ltd.",
+      aboutP1:"We are a trading company based in Henan, China, specializing in diesel fuel injection parts — common rail injectors, nozzles and related components. Our 0445110 series catalog covers 100+ models for a wide range of diesel vehicles.",
+      aboutP2:"We work with distributors, workshops and importers across Africa, South America and other markets. Mixed-model trial orders are welcome, and we support customers with part-number cross references before ordering.",
+      aboutP3:"Not sure which injector fits your vehicle? Send us a photo of your old part and its number — we will verify it for you.",
+      fTitle:"FAQ", fSub:"Quick answers before you inquire",
+      f1q:"How do I know which injector fits my vehicle?", f1a:"Send us the part number from your old injector, or a clear photo of it. We will confirm compatibility before you place an order.",
+      f2q:"Can I order a small quantity to test the market?", f2a:"Yes. Mixed-model trial orders are welcome. Tell us the models and quantities you need and we will quote accordingly.",
+      f3q:"Which payment terms do you accept?", f3a:"Please contact us to confirm the payment method for your order. We will provide full details in the proforma invoice.",
+      f4q:"Do you ship to Africa and South America?", f4a:"Yes. We have experience shipping to Africa, South America and other markets. Send us your country and order size and we will advise the shipping option.",
+      f5q:"How do I get a quotation?", f5a:"Add the models you need to your inquiry list and send it via WhatsApp, or use the inquiry form below. We reply within 24 hours.",
+      nwTitle:"News & Updates", nwSub:"Catalog changes, shipping notes and practical guides", readMore:"Read article →",
+      iTitle:"Send an Inquiry", iSub:"Fill the form and we will get back to you within 24 hours",
+      iName:"Your name *", iCompany:"Company (optional)", iCountry:"Country *", iEmail:"Email *", iWhatsapp:"WhatsApp / Phone",
+      iModels:"Model numbers *", iModelsPh:"e.g. 0445110072, 0445110254", iQty:"Quantity", iQtyPh:"e.g. 20 pcs",
+      iMessage:"Message (optional)", iMessagePh:"Tell us your requirements or questions", iSubmit:"Send Inquiry",
+      iNote:"We usually reply within 24 hours. Your details are only used to answer your inquiry.",
+      cTitle:"Get a Quote Today", cSub:"Send us your model list — we will reply with best offer within 24 hours.",
+      cWa:"WhatsApp Us", cMail:"Email Inquiry",
+      footLine:"© 2026 Henan Zhongjin Hongsheng Trading Co., Ltd. · Catalog v4.0 · Updated 2026-12-03",
+      modelLabel:"Model:", botLabel:"Do not fill this out:"
+    },
+    zh: {
+      nHome:"首页", nProducts:"产品", nSeries:"系列", nQuality:"品质", nAbout:"关于", nFaq:"常见问题", nNews:"资讯", nContact:"联系",
+      heroTitle:"柴油 <em>共轨喷油器</em><br>0445110 系列专业供应商",
+      heroSub:"专业供应柴油共轨喷射部件，覆盖 0445110 系列众多型号，品质稳定、响应迅速，服务全球经销商与修理厂。",
+      heroBrowse:"浏览产品目录", heroInquiry:"立即询价", statModels:"型号", statChecked:"发货前全检", statResponse:"报价响应",
+      versionLine:"产品目录 v4.0 · 更新于 2026-12-03",
+      pTitle:"产品目录", pSub:"按型号搜索、按系列筛选，然后把需要的型号加入询价清单",
+      pSearchPh:"搜索型号，例如 0445110072", noResult:"未找到匹配型号。联系我们——实际可供型号多于目录所列。",
+      add:"+ 加入询价", added:"✓ 已加入", allModels:"全部型号", cartTail:"个型号已在询价清单中",
+      cartWa:"WhatsApp 发送", cartEmail:"邮件发送", cartClear:"清空", cartForm:"填入询价表单",
+      sTitle:"0445110 系列", sSub:"一个系列，覆盖广泛零件号",
+      sP1:"0445110 系列是应用广泛的柴油共轨喷油器家族。我们供应该系列 100 多个零件号，欢迎经销商和修理厂混批试单。",
+      sP2:"找不到需要的型号？把旧喷油器上的编号或清晰照片发给我们，下单前我们帮您核对库存与型号对照。",
+      qTitle:"品质管控", qSub:"订单发出前我们检查什么",
+      q1t:"型号核对", q1d:"核对零件刻印编号与订购型号一致。",
+      q2t:"外观检查", q2d:"包装前检查每支喷油器的外观与工艺。",
+      q3t:"包装检查", q3d:"牢固包装，确保配件完好送达。",
+      q4t:"订单准确性", q4d:"发货前按订单清单复核型号与数量。",
+      prTitle:"订购流程", prSub:"从询价到发货，四步完成",
+      pr1t:"发送清单", pr1d:"告诉我们型号，或发旧喷油器照片。",
+      pr2t:"我们确认", pr2d:"核对零件号并确认是否有货。",
+      pr3t:"获取报价", pr3d:"按您的数量提供价格与运输方案。",
+      pr4t:"安排发货", pr4d:"确认后安排发往您所在国家。",
+      aTitle:"为什么选择我们", aSub:"可靠的柴油喷射部件合作伙伴",
+      a1t:"系列齐全", a1d:"0445110 系列 100 多个型号可选，欢迎混批。",
+      a2t:"品质把控", a2d:"每支喷油器发货前检查，确保性能稳定。",
+      a3t:"全球发货", a3d:"有发往非洲、南美、中东等市场的经验。",
+      a4t:"快速响应", a4d:"24 小时内报价，提供型号对照支持。",
+      aboutTitle:"关于河南中进弘昇贸易有限公司",
+      aboutP1:"我们是一家位于中国河南的贸易公司，专注柴油燃油喷射部件——共轨喷油器、油嘴及相关配件。0445110 系列目录覆盖 100 多个型号，适配多种柴油车辆。",
+      aboutP2:"我们与非洲、南美等市场的经销商、修理厂和进口商合作。欢迎混批试单，下单前可提供零件号对照支持。",
+      aboutP3:"不确定哪支喷油器适配您的车？把旧件照片和编号发给我们，我们帮您核实。",
+      fTitle:"常见问题", fSub:"询价前快速了解",
+      f1q:"怎么知道哪支喷油器适配我的车？", f1a:"把旧喷油器上的零件号或清晰照片发给我们，下单前我们帮您确认适配性。",
+      f2q:"可以先小批量试单吗？", f2a:"可以，欢迎混批试单。告诉我型号和数量，我们按需报价。",
+      f3q:"接受什么付款方式？", f3a:"请联系我们确认订单的付款方式，形式发票中会提供完整信息。",
+      f4q:"发往非洲和南美吗？", f4a:"发。我们有发往非洲、南美等市场的经验。告诉我国家和数量，我们给出发运方案。",
+      f5q:"怎么获得报价？", f5a:"把型号加入询价清单通过 WhatsApp 发送，或填写下方询价表单，我们 24 小时内回复。",
+      nwTitle:"资讯与更新", nwSub:"目录更新、发货提示与实用指南", readMore:"阅读全文 →",
+      iTitle:"发送询价", iSub:"填写表单，我们 24 小时内回复",
+      iName:"您的姓名 *", iCompany:"公司（选填）", iCountry:"国家/地区 *", iEmail:"邮箱 *", iWhatsapp:"WhatsApp / 电话",
+      iModels:"型号 *", iModelsPh:"例如 0445110072, 0445110254", iQty:"数量", iQtyPh:"例如 20 支",
+      iMessage:"留言（选填）", iMessagePh:"告诉我们您的需求或问题", iSubmit:"发送询价",
+      iNote:"我们通常 24 小时内回复，您的信息仅用于回复本次询价。",
+      cTitle:"立即获取报价", cSub:"把型号清单发给我们——24 小时内回复最优报价。",
+      cWa:"WhatsApp 咨询", cMail:"邮件询价",
+      footLine:"© 2026 河南中进弘昇贸易有限公司 · 产品目录 v4.0 · 更新于 2026-12-03",
+      modelLabel:"型号：", botLabel:"请勿填写："
+    },
+    es: {
+      nHome:"Inicio", nProducts:"Productos", nSeries:"Serie", nQuality:"Calidad", nAbout:"Empresa", nFaq:"FAQ", nNews:"Noticias", nContact:"Contacto",
+      heroTitle:"<em>Inyectores common rail</em> diésel<br>Especialistas en serie 0445110",
+      heroSub:"Proveedor profesional de piezas de inyección diésel. Amplia cobertura de modelos 0445110, calidad estable y respuesta rápida para distribuidores y talleres de todo el mundo.",
+      heroBrowse:"Ver catálogo", heroInquiry:"Enviar consulta", statModels:"Modelos", statChecked:"Revisado antes del envío", statResponse:"Respuesta de cotización",
+      versionLine:"Catálogo v4.0 · Actualizado 2026-12-03",
+      pTitle:"Catálogo de productos", pSub:"Busque por modelo, elija una serie y añada modelos a su consulta",
+      pSearchPh:"Buscar modelo, p. ej. 0445110072", noResult:"No se encontró el modelo. Contáctenos: hay más referencias disponibles.",
+      add:"+ Añadir a la consulta", added:"✓ Añadido", allModels:"Todos los modelos", cartTail:"modelo(s) en su consulta",
+      cartWa:"Enviar por WhatsApp", cartEmail:"Enviar por correo", cartClear:"Vaciar", cartForm:"Rellenar formulario",
+      sTitle:"La serie 0445110", sSub:"Una serie, amplia cobertura de referencias",
+      sP1:"La serie 0445110 es una familia muy utilizada de inyectores common rail diésel. Ofrecemos más de 100 referencias y aceptamos pedidos de prueba mixtos para distribuidores y talleres.",
+      sP2:"¿No encuentra su referencia? Envíenos el número del inyector usado o una foto clara; verificaremos la disponibilidad y las equivalencias antes de su pedido.",
+      qTitle:"Control de calidad", qSub:"Qué revisamos antes del envío",
+      q1t:"Verificación de referencia", q1d:"Comprobamos que el número grabado coincide con el modelo pedido.",
+      q2t:"Revisión de apariencia", q2d:"Inspeccionamos el aspecto y acabado de cada inyector antes del embalaje.",
+      q3t:"Verificación del embalaje", q3d:"Embalaje seguro para que las piezas lleguen en buen estado.",
+      q4t:"Exactitud del pedido", q4d:"Confirmamos modelos y cantidades con su lista antes del despacho.",
+      prTitle:"Cómo pedir", prSub:"Cuatro pasos sencillos de la consulta al envío",
+      pr1t:"Envíe su lista", pr1d:"Indíquenos los modelos o envíe una foto de su inyector usado.",
+      pr2t:"Confirmamos", pr2d:"Verificamos referencias y disponibilidad con usted.",
+      pr3t:"Reciba una cotización", pr3d:"Le enviamos precio y opciones de envío según su cantidad.",
+      pr4t:"Envío", pr4d:"Tras la confirmación, gestionamos la entrega en su país.",
+      aTitle:"Por qué elegirnos", aSub:"Su socio confiable en piezas de inyección diésel",
+      a1t:"Serie completa", a1d:"Más de 100 modelos de la serie 0445110, pedidos mixtos bienvenidos.",
+      a2t:"Calidad controlada", a2d:"Cada inyector se revisa antes del envío para garantizar un rendimiento estable.",
+      a3t:"Envío internacional", a3d:"Experiencia enviando a África, América del Sur, Oriente Medio y más.",
+      a4t:"Respuesta rápida", a4d:"Cotización en 24 horas y soporte con equivalencias.",
+      aboutTitle:"Sobre Henan Zhongjin Hongsheng Trading Co., Ltd.",
+      aboutP1:"Somos una empresa comercial con sede en Henan, China, especializada en piezas de inyección de combustible diésel: inyectores common rail, boquillas y componentes relacionados. Nuestro catálogo 0445110 cubre más de 100 modelos.",
+      aboutP2:"Trabajamos con distribuidores, talleres e importadores en África, América del Sur y otros mercados. Aceptamos pedidos de prueba mixtos y ofrecemos equivalencias de referencias antes de pedir.",
+      aboutP3:"¿No sabe qué inyector corresponde a su vehículo? Envíe una foto de la pieza usada y su número: lo verificamos por usted.",
+      fTitle:"Preguntas frecuentes", fSub:"Respuestas rápidas antes de consultar",
+      f1q:"¿Cómo sé qué inyector encaja en mi vehículo?", f1a:"Envíenos el número del inyector usado o una foto clara. Confirmaremos la compatibilidad antes de su pedido.",
+      f2q:"¿Puedo pedir una pequeña cantidad para probar el mercado?", f2a:"Sí. Aceptamos pedidos de prueba mixtos. Indíquenos modelos y cantidades y cotizaremos.",
+      f3q:"¿Qué condiciones de pago aceptan?", f3a:"Contáctenos para confirmar el método de pago. Le daremos todos los detalles en la factura proforma.",
+      f4q:"¿Envían a África y América del Sur?", f4a:"Sí. Tenemos experiencia enviando a África, América del Sur y otros mercados. Envíe su país y volumen y le indicaremos la opción de envío.",
+      f5q:"¿Cómo obtengo una cotización?", f5a:"Añada los modelos a su lista y envíela por WhatsApp, o use el formulario de consulta. Respondemos en 24 horas.",
+      nwTitle:"Noticias y actualizaciones", nwSub:"Cambios del catálogo, notas de envío y guías prácticas", readMore:"Leer artículo →",
+      iTitle:"Enviar una consulta", iSub:"Rellene el formulario y le responderemos en 24 horas",
+      iName:"Su nombre *", iCompany:"Empresa (opcional)", iCountry:"País *", iEmail:"Correo electrónico *", iWhatsapp:"WhatsApp / Teléfono",
+      iModels:"Números de modelo *", iModelsPh:"p. ej. 0445110072, 0445110254", iQty:"Cantidad", iQtyPh:"p. ej. 20 uds.",
+      iMessage:"Mensaje (opcional)", iMessagePh:"Cuéntenos sus requisitos o preguntas", iSubmit:"Enviar consulta",
+      iNote:"Normalmente respondemos en 24 horas. Sus datos solo se usan para responder su consulta.",
+      cTitle:"Solicite una cotización", cSub:"Envíenos su lista de modelos: le responderemos en 24 horas.",
+      cWa:"Escribanos por WhatsApp", cMail:"Consulta por correo",
+      footLine:"© 2026 Henan Zhongjin Hongsheng Trading Co., Ltd. · Catálogo v4.0 · Actualizado 2026-12-03",
+      modelLabel:"Modelo:", botLabel:"No rellenar:"
+    },
+    fr: {
+      nHome:"Accueil", nProducts:"Produits", nSeries:"Série", nQuality:"Qualité", nAbout:"Entreprise", nFaq:"FAQ", nNews:"Actualités", nContact:"Contact",
+      heroTitle:"<em>Injecteurs common rail</em> diesel<br>Spécialiste de la série 0445110",
+      heroSub:"Fournisseur professionnel de pièces d'injection diesel. Large gamme de modèles 0445110, qualité stable et réponse rapide pour distributeurs et ateliers du monde entier.",
+      heroBrowse:"Voir le catalogue", heroInquiry:"Envoyer une demande", statModels:"Modèles", statChecked:"Contrôlé avant expédition", statResponse:"Réponse sous 24 h",
+      versionLine:"Catalogue v4.0 · Mis à jour le 2026-12-03",
+      pTitle:"Catalogue produits", pSub:"Recherchez par référence, choisissez une série, puis ajoutez des modèles à votre demande",
+      pSearchPh:"Rechercher un modèle, ex. 0445110072", noResult:"Aucun modèle trouvé. Contactez-nous : d'autres références sont disponibles.",
+      add:"+ Ajouter à la demande", added:"✓ Ajouté", allModels:"Tous les modèles", cartTail:"modèle(s) dans votre demande",
+      cartWa:"Envoyer via WhatsApp", cartEmail:"Envoyer par e-mail", cartClear:"Effacer", cartForm:"Remplir le formulaire",
+      sTitle:"La série 0445110", sSub:"Une série, une large couverture de références",
+      sP1:"La série 0445110 est une famille très utilisée d'injecteurs common rail diesel. Nous fournissons plus de 100 références et acceptons les commandes d'essai mélangées pour distributeurs et ateliers.",
+      sP2:"Vous ne trouvez pas votre référence ? Envoyez-nous le numéro de votre ancien injecteur ou une photo nette : nous vérifierons la disponibilité et les équivalences avant votre commande.",
+      qTitle:"Contrôle qualité", qSub:"Ce que nous vérifions avant l'expédition",
+      q1t:"Vérification de la référence", q1d:"Nous confirmons que le numéro gravé correspond au modèle commandé.",
+      q2t:"Contrôle de l'apparence", q2d:"L'aspect et la finition de chaque injecteur sont inspectés avant l'emballage.",
+      q3t:"Contrôle de l'emballage", q3d:"Un emballage solide pour que les pièces arrivent en bon état.",
+      q4t:"Exactitude de la commande", q4d:"Les modèles et quantités sont revérifiés avant l'expédition.",
+      prTitle:"Comment commander", prSub:"Quatre étapes simples, de la demande à l'expédition",
+      pr1t:"Envoyez votre liste", pr1d:"Indiquez-nous les références ou envoyez une photo de votre ancien injecteur.",
+      pr2t:"Nous confirmons", pr2d:"Nous vérifions les références et la disponibilité avec vous.",
+      pr3t:"Recevez un devis", pr3d:"Nous envoyons le prix et les options d'expédition selon votre quantité.",
+      pr4t:"Expédition", pr4d:"Après confirmation, nous organisons la livraison dans votre pays.",
+      aTitle:"Pourquoi nous choisir", aSub:"Votre partenaire fiable pour les pièces d'injection diesel",
+      a1t:"Série complète", a1d:"Plus de 100 modèles de la série 0445110, commandes mélangées bienvenues.",
+      a2t:"Qualité contrôlée", a2d:"Chaque injecteur est vérifié avant expédition pour garantir des performances stables.",
+      a3t:"Expédition mondiale", a3d:"Expérience de livraison en Afrique, Amérique du Sud, Moyen-Orient et ailleurs.",
+      a4t:"Réponse rapide", a4d:"Devis sous 24 heures et aide pour les équivalences de références.",
+      aboutTitle:"À propos de Henan Zhongjin Hongsheng Trading Co., Ltd.",
+      aboutP1:"Nous sommes une société commerciale basée dans le Henan, en Chine, spécialisée dans les pièces d'injection de carburant diesel : injecteurs common rail, buses et composants associés. Notre catalogue 0445110 couvre plus de 100 modèles.",
+      aboutP2:"Nous travaillons avec des distributeurs, ateliers et importateurs en Afrique, en Amérique du Sud et dans d'autres marchés. Les commandes d'essai mélangées sont bienvenues et nous aidons nos clients à vérifier les équivalences avant de commander.",
+      aboutP3:"Vous ne savez pas quel injecteur correspond à votre véhicule ? Envoyez-nous une photo de l'ancienne pièce et son numéro : nous la vérifierons pour vous.",
+      fTitle:"Questions fréquentes", fSub:"Réponses rapides avant votre demande",
+      f1q:"Comment savoir quel injecteur convient à mon véhicule ?", f1a:"Envoyez-nous le numéro de l'ancien injecteur ou une photo nette. Nous confirmerons la compatibilité avant votre commande.",
+      f2q:"Puis-je commander une petite quantité pour tester le marché ?", f2a:"Oui. Les commandes d'essai mélangées sont bienvenues. Indiquez-nous les modèles et quantités et nous vous ferons un devis.",
+      f3q:"Quelles conditions de paiement acceptez-vous ?", f3a:"Contactez-nous pour confirmer le mode de paiement. Tous les détails figureront dans la facture proforma.",
+      f4q:"Livrez-vous en Afrique et en Amérique du Sud ?", f4a:"Oui. Nous avons l'expérience de l'expédition vers l'Afrique, l'Amérique du Sud et d'autres marchés. Indiquez votre pays et votre volume, nous vous proposerons une solution.",
+      f5q:"Comment obtenir un devis ?", f5a:"Ajoutez les modèles à votre liste et envoyez-la via WhatsApp, ou utilisez le formulaire ci-dessous. Nous répondons sous 24 heures.",
+      nwTitle:"Actualités et mises à jour", nwSub:"Modifications du catalogue, notes d'expédition et guides pratiques", readMore:"Lire l'article →",
+      iTitle:"Envoyer une demande", iSub:"Remplissez le formulaire, nous vous répondrons sous 24 heures",
+      iName:"Votre nom *", iCompany:"Société (facultatif)", iCountry:"Pays *", iEmail:"E-mail *", iWhatsapp:"WhatsApp / Téléphone",
+      iModels:"Numéros de modèle *", iModelsPh:"ex. 0445110072, 0445110254", iQty:"Quantité", iQtyPh:"ex. 20 pièces",
+      iMessage:"Message (facultatif)", iMessagePh:"Indiquez vos besoins ou vos questions", iSubmit:"Envoyer la demande",
+      iNote:"Nous répondons généralement sous 24 heures. Vos coordonnées servent uniquement à répondre à votre demande.",
+      cTitle:"Demandez un devis", cSub:"Envoyez-nous votre liste de modèles — réponse sous 24 heures.",
+      cWa:"Nous écrire sur WhatsApp", cMail:"Demande par e-mail",
+      footLine:"© 2026 Henan Zhongjin Hongsheng Trading Co., Ltd. · Catalogue v4.0 · Mis à jour le 2026-12-03",
+      modelLabel:"Modèle :", botLabel:"Ne pas remplir :"
+    }
+  };
+
+  let lang = 'en';
+  function t(key) { return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key; }
+
+  // ---------- News articles (English source content) ----------
+  const NEWS = [
+    {
+      date: "2026-12-03", cat: "Catalog",
+      title: "Catalog updated: 102 models in the 0445110 series",
+      summary: "Our online catalog now lists 102 part numbers with real product photos.",
+      body: [
+        "The product catalog has been expanded to 102 listed part numbers of the 0445110 series. Every listing uses a real photo of the injector, with the part number shown clearly so you can compare with the marking on your old part.",
+        "You can search by part number, filter by series prefix, and add several models to an inquiry list before contacting us. If your number is not listed, send it to us — we can check availability and equivalents before you order."
+      ]
+    },
+    {
+      date: "2026-11-28", cat: "Guide",
+      title: "How to identify the right injector number",
+      summary: "Three quick checks before you order common rail injectors.",
+      body: [
+        "First, look for the engraved part number on the injector body. Clean the surface if needed and take a well-lit, close-up photo — the number is usually stamped on the metal side, not on the label.",
+        "Second, compare that number with the one on your old injector, not only with the vehicle model. The same vehicle can use different injectors depending on the engine version and market.",
+        "Third, if the marking is worn or unclear, send us a clear photo of the whole injector plus any visible numbers. We will help you check the reference before you place an order."
+      ]
+    },
+    {
+      date: "2026-11-20", cat: "Shipping",
+      title: "What we check before an order leaves",
+      summary: "A short look at our pre-shipment routine.",
+      body: [
+        "Before dispatch we check that the engraved part number matches the model on your order list, inspect the appearance and finish of each injector, and confirm the quantities against your order.",
+        "Each order is packed securely for international transit. If you have a preferred shipping method or destination requirements, tell us when you confirm the order and we will advise the available options."
+      ]
+    }
+  ];
+
+  // ---------- Core elements ----------
   const grid = document.getElementById('grid');
   const search = document.getElementById('search');
   const filters = document.getElementById('filters');
@@ -307,8 +641,25 @@
   const cart = new Set();
   let activeGroup = 'ALL';
   let allModels = [];
+  let firstSearch = '';
 
-  // Inquiry message built from selected models
+  // Capture where the visitor came from (helps qualify leads)
+  const params = new URLSearchParams(location.search);
+  document.getElementById('leadSource').value = (params.get('utm_source') || params.get('ref') || document.referrer || 'Direct').slice(0, 200);
+
+  function applyLang(next) {
+    lang = next;
+    try { localStorage.setItem('zjhs-lang', lang); } catch (e) {}
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+    document.querySelectorAll('#langSwitch button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    buildFilters();
+    render(currentList());
+    track('language_change', { language: lang });
+  }
+
   function inquiryLinks() {
     const list = [...cart].join(', ');
     const waText = encodeURIComponent('Hello, please quote the following 0445110 injector models:\n' + list + '\nQuantity for each:');
@@ -318,20 +669,20 @@
   }
 
   function toggleCart(m, btn) {
-    if (cart.has(m)) { cart.delete(m); btn.classList.remove('added'); btn.textContent = '+ Add to inquiry'; }
-    else { cart.add(m); btn.classList.add('added'); btn.textContent = '✓ Added'; }
+    if (cart.has(m)) { cart.delete(m); btn.classList.remove('added'); btn.textContent = t('add'); }
+    else { cart.add(m); btn.classList.add('added'); btn.textContent = t('added'); track('add_to_inquiry', { model: m }); }
     document.getElementById('cartNum').textContent = cart.size;
     cartBar.classList.toggle('show', cart.size > 0);
     inquiryLinks();
   }
-
-  function clearCart() {
+  window.toggleCart = toggleCart;
+  window.clearCart = function () {
     cart.clear();
     document.getElementById('cartNum').textContent = '0';
     cartBar.classList.remove('show');
     render(currentList());
     inquiryLinks();
-  }
+  };
 
   function currentList() {
     const q = search.value.trim().toLowerCase();
@@ -340,12 +691,11 @@
       (activeGroup === 'ALL' || groupOf(m) === activeGroup)
     );
   }
-
   function groupOf(m) { return m.slice(0, 8); }
 
   function render(list) {
     if (!list.length) {
-      grid.innerHTML = '<div class="no-result">No matching model found. Contact us — more models available than listed.</div>';
+      grid.innerHTML = '<div class="no-result">' + t('noResult') + '</div>';
       return;
     }
     grid.innerHTML = list.map(m => `
@@ -354,41 +704,101 @@
           <img src="images_jpg/${m}.jpg${SHARE_Q}" alt="Common rail injector ${m}" loading="lazy">
         </div>
         <div class="model">${m}</div>
-        <button class="add-btn ${cart.has(m) ? 'added' : ''}" onclick="toggleCart('${m}', this)">${cart.has(m) ? '✓ Added' : '+ Add to inquiry'}</button>
+        <button class="add-btn ${cart.has(m) ? 'added' : ''}" onclick="toggleCart('${m}', this)">${cart.has(m) ? t('added') : t('add')}</button>
       </div>`).join('');
   }
 
   function buildFilters() {
     const groups = [...new Set(allModels.map(groupOf))].sort();
     filters.innerHTML = ['ALL', ...groups].map(g =>
-      `<button class="chip ${g === activeGroup ? 'active' : ''}" data-g="${g}">${g === 'ALL' ? 'All models' : g + 'xx (' + allModels.filter(m => groupOf(m) === g).length + ')'}</button>`
+      `<button class="chip ${g === activeGroup ? 'active' : ''}" data-g="${g}">${g === 'ALL' ? t('allModels') : g + 'xx (' + allModels.filter(m => groupOf(m) === g).length + ')'}</button>`
     ).join('');
     filters.querySelectorAll('.chip').forEach(chip => {
       chip.addEventListener('click', () => {
         activeGroup = chip.dataset.g;
         filters.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === chip));
         render(currentList());
+        track('filter', { group: activeGroup });
       });
     });
   }
 
-  search.addEventListener('input', () => render(currentList()));
+  search.addEventListener('input', () => {
+    const q = search.value.trim();
+    if (q && !firstSearch) { firstSearch = q; document.getElementById('leadSearch').value = q.slice(0, 120); }
+    if (q) track('search', { search_term: q });
+    render(currentList());
+  });
 
   const lb = document.getElementById('lightbox');
-  function openLB(m) {
+  window.openLB = function (m) {
     document.getElementById('lb-img').src = `images_jpg/${m}.jpg${SHARE_Q}`;
-    document.getElementById('lb-model').textContent = 'Model: ' + m;
+    document.getElementById('lb-model').textContent = t('modelLabel') + ' ' + m;
     lb.classList.add('active');
-  }
+    track('model_view', { model: m });
+  };
   function closeLB() { lb.classList.remove('active'); }
+  window.closeLB = closeLB;
+  document.getElementById('lbClose').addEventListener('click', closeLB);
   lb.addEventListener('click', e => { if (e.target === lb) closeLB(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLB(); });
 
-  // Model list embedded directly in the page — no external fetch needed
+  // ---------- News ----------
+  function buildNews() {
+    document.getElementById('newsGrid').innerHTML = NEWS.map((n, i) => `
+      <article class="news-card" onclick="openNews(${i})">
+        <div class="news-date">${n.date}<span class="news-cat">${n.cat}</span></div>
+        <h3>${n.title}</h3>
+        <p>${n.summary}</p>
+        <div class="news-more">${t('readMore')}</div>
+      </article>`).join('');
+  }
+  window.openNews = function (i) {
+    const n = NEWS[i];
+    document.getElementById('ndDate').textContent = n.date + '  ·  ' + n.cat;
+    document.getElementById('ndTitle').textContent = n.title;
+    document.getElementById('ndBody').innerHTML = n.body.map(p => '<p>' + p + '</p>').join('');
+    document.getElementById('newsModal').classList.add('active');
+    track('news_open', { article: n.title });
+  };
+  function closeNews() { document.getElementById('newsModal').classList.remove('active'); }
+  window.closeNews = closeNews;
+  document.getElementById('newsClose').addEventListener('click', closeNews);
+  document.getElementById('newsModal').addEventListener('click', e => {
+    if (e.target.id === 'newsModal') closeNews();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeLB(); closeNews(); }
+  });
+
+  // ---------- Form + links ----------
+  document.getElementById('cartForm').addEventListener('click', () => {
+    if (cart.size) document.getElementById('fModels').value = [...cart].join(', ');
+    document.getElementById('inquiry').scrollIntoView({ behavior: 'smooth' });
+    track('form_prefill', { models: cart.size });
+  });
+  document.getElementById('cartClear').addEventListener('click', window.clearCart);
+
+  document.getElementById('inquiryForm').addEventListener('submit', () => {
+    track('inquiry_submit', { models: document.getElementById('fModels').value.slice(0, 200) });
+  });
+  document.querySelectorAll('a[href*="wa.me"]').forEach(a => {
+    a.addEventListener('click', () => track('whatsapp_click'));
+  });
+  document.querySelectorAll('#langSwitch button').forEach(b => {
+    b.addEventListener('click', () => applyLang(b.dataset.lang));
+  });
+
+  // ---------- Init ----------
   const MODELS = ["0445110011","0445110059","0445110072","0445110083","0445110095","0445110096","0445110100","0445110141","0445110146","0445110176","0445110183","0445110189","0445110201","0445110217","0445110254","0445110265","0445110266","0445110270","0445110275","0445110278","0445110290","0445110293","0445110310","0445110311","0445110313","0445110315","0445110319","0445110327","0445110340","0445110369","0445110376","0445110382","0445110411","0445110418","0445110419","0445110429","0445110445","0445110447","0445110457","0445110462","0445110464","0445110469","0445110487","0445110502","0445110512","0445110515","0445110520","0445110540","0445110549","0445110565","0445110567","0445110577","0445110580","0445110597","0445110606","0445110617","0445110623","0445110630","0445110632","0445110635","0445110646","0445110647","0445110660","0445110669","0445110670","0445110672","0445110678","0445110679","0445110680","0445110693","0445110694","0445110695","0445110696","0445110698","0445110706","0445110725","0445110726","0445110730","0445110733","0445110734","0445110735","0445110746","0445110748","0445110750","0445110756","0445110757","0445110780","0445110786","0445110787","0445110791","0445110795","0445110798","0445110802","0445110804","0445110807","0445110861","0445110862","0445110877","0445110917","0445110941","0445110942","0445110944"];
   allModels = MODELS.slice();
-  buildFilters();
-  render(currentList());
+  let savedLang = params.get('lang') || 'en';
+  if (!I18N[savedLang]) {
+    try { savedLang = localStorage.getItem('zjhs-lang') || 'en'; } catch (e) { savedLang = 'en'; }
+  }
+  applyLang(I18N[savedLang] ? savedLang : 'en');
+  buildNews();
+  inquiryLinks();
+  track('page_view', { page: 'catalog' });
 </script>
 </body>
 </html>
