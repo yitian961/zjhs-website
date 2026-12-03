@@ -1,0 +1,248 @@
+// SEO build: generates per-model landing pages, sitemap.xml and robots.txt
+// Run: node tools/build-seo.js
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const ROOT = path.join(__dirname, '..');
+const SITE = 'https://yitianshiyan.ccwu.cc';
+const COMPANY = 'Henan Zhongjin Hongsheng Trading Co., Ltd.';
+const BRAND = 'Zhongjin Hongsheng';
+const WA = '8619137180477';
+const EMAIL = '1544283815@qq.com';
+
+const MODELS = vm.runInNewContext(
+  fs.readFileSync(path.join(ROOT, 'models.js'), 'utf8') + ';MODELS;'
+);
+
+const META_PATH = path.join(ROOT, 'data', 'models-meta.json');
+const META = fs.existsSync(META_PATH) ? JSON.parse(fs.readFileSync(META_PATH, 'utf8')) : {};
+
+const today = new Date().toISOString().slice(0, 10);
+
+// Bosch OE style: 0445110011 -> 0 445 110 011
+function spaced(m) {
+  return `${m[0]} ${m.slice(1, 4)} ${m.slice(4, 7)} ${m.slice(7)}`;
+}
+
+function seriesOf(m) {
+  return m.slice(0, 8);
+}
+
+// Sibling models in the same series prefix, used for internal linking
+function siblings(m, limit = 6) {
+  const idx = MODELS.indexOf(m);
+  const same = MODELS.filter(x => x !== m && seriesOf(x) === seriesOf(m));
+  const after = same.filter(x => MODELS.indexOf(x) > idx);
+  const before = same.filter(x => MODELS.indexOf(x) < idx);
+  let pick = [...after.slice(0, 3), ...before.slice(-3)];
+  if (pick.length < limit) pick = [...pick, ...after.slice(3)];
+  return pick.slice(0, limit);
+}
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function page(m) {
+  const meta = META[m] || {};
+  const apps = Array.isArray(meta.apps) ? meta.apps.filter(Boolean) : [];
+  const notes = meta.note ? String(meta.note) : '';
+  const verified = meta.verified === true;
+  const sib = siblings(m);
+
+  const title = `${m} Common Rail Injector | ${BRAND}`;
+  const desc = apps.length
+    ? `${m} diesel common rail injector, cross-reference ${spaced(m)} — fits ${apps.slice(0, 3).join(', ')}. Real photo of the exact unit, neutral packing, worldwide shipping.`
+    : `${m} diesel common rail injector, cross-reference ${spaced(m)}. Real photo of the exact unit, neutral packing, quotation within 24 hours.`;
+
+  const appRows = apps.length
+    ? apps.map(a => `<tr><td>Application</td><td>${esc(a)}</td></tr>`).join('')
+    : `<tr><td>Application</td><td class="muted">Send a photo of the old unit's laser marking — we verify the application before quoting.</td></tr>`;
+
+  const jsonld = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: `Diesel Common Rail Injector ${m}`,
+    sku: m,
+    mpn: m,
+    alternateName: spaced(m),
+    image: [`${SITE}/images_jpg/${m}.jpg`],
+    description: desc,
+    category: 'Diesel common rail fuel injector',
+    brand: { '@type': 'Brand', name: BRAND },
+    additionalProperty: [
+      { '@type': 'PropertyValue', name: 'Cross-reference', value: spaced(m) },
+      { '@type': 'PropertyValue', name: 'Fuel system', value: 'Common rail (diesel)' },
+      { '@type': 'PropertyValue', name: 'Packing', value: 'Neutral packing, no third-party branding' }
+    ],
+    offers: {
+      '@type': 'Offer',
+      url: `${SITE}/injectors/${m}.html`,
+      availability: 'https://schema.org/InStock',
+      seller: { '@type': 'Organization', name: COMPANY, url: SITE }
+    }
+  }, null, 1);
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${SITE}/injectors/${m}.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="${esc(BRAND)}">
+<meta property="og:title" content="${esc(m)} Common Rail Injector — cross-ref ${spaced(m)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${SITE}/injectors/${m}.html">
+<meta property="og:image" content="${SITE}/images_jpg/${m}.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(m)} Common Rail Injector">
+<meta name="twitter:image" content="${SITE}/images_jpg/${m}.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon-180.png">
+<script type="application/ld+json">${jsonld}</script>
+<style>
+:root{--ink:#15191C;--panel:#22282D;--paper:#ECEFEC;--signal:#FF5A1F;--steel:#98A1A6;--line:#2E3539}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--paper);font-family:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);padding:18px 0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-family:"Barlow Condensed",Impact,sans-serif;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.brand b{color:var(--signal);margin:0 6px;font-weight:400}
+.brand small{display:block;font-size:.58rem;letter-spacing:.22em;color:var(--steel);font-family:"IBM Plex Mono",monospace;font-weight:400;margin-top:2px}
+.nav{display:flex;gap:18px;font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--steel)}
+.nav a:hover{color:var(--signal)}
+.crumb{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);padding:26px 0 0}
+.crumb a:hover{color:var(--signal)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;padding:28px 0 52px;align-items:start}
+.shot{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:18px;position:relative}
+.shot img{width:100%;height:auto;display:block;border-radius:2px}
+.shot .tag{position:absolute;top:12px;left:12px;font-family:"IBM Plex Mono",monospace;font-size:.6rem;letter-spacing:.16em;background:var(--signal);color:#15191C;padding:3px 8px;font-weight:700}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--signal);margin-bottom:14px}
+h1{font-family:"Barlow Condensed",Impact,sans-serif;font-size:3.2rem;line-height:.95;letter-spacing:.01em;font-weight:600;margin-bottom:8px}
+.oe{font-family:"IBM Plex Mono",monospace;font-size:.86rem;color:var(--steel);margin-bottom:22px;letter-spacing:.06em}
+.spec{width:100%;border-collapse:collapse;margin-bottom:26px;font-size:.87rem}
+.spec td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.spec td:first-child{color:var(--steel);font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;width:38%;padding-right:14px}
+.spec .muted{color:var(--steel);font-size:.82rem}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--signal);background:var(--signal);color:#15191C;font-weight:700;border-radius:2px}
+.btn.ghost{background:transparent;color:var(--paper);border-color:#3A4247}
+.btn:hover{opacity:.86}
+.note{font-family:"IBM Plex Mono",monospace;font-size:.66rem;color:var(--steel);line-height:1.7}
+section{border-top:1px solid var(--line);padding:40px 0}
+h2{font-family:"Barlow Condensed",Impact,sans-serif;font-size:1.5rem;letter-spacing:.04em;text-transform:uppercase;font-weight:600;margin-bottom:18px}
+.related{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.rcard{border:1px solid var(--line);border-radius:3px;padding:10px;background:var(--panel);transition:border-color .18s}
+.rcard:hover{border-color:var(--signal)}
+.rcard img{width:100%;height:auto;display:block;margin-bottom:8px;border-radius:2px}
+.rcard span{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.06em;color:var(--paper)}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;font-family:"IBM Plex Mono",monospace;font-size:.66rem;color:var(--steel);line-height:1.9}
+footer a:hover{color:var(--signal)}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:28px}h1{font-size:2.4rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../index.html">Zhongjin Hongsheng<b>/</b>AUTO PARTS<small>FUEL INJECTION SYSTEMS</small></a>
+  <nav class="nav">
+    <a href="../index.html#catalog">Catalogue</a>
+    <a href="../index.html#inspection">Inspection</a>
+    <a href="../index.html#contact">Contact</a>
+    <a href="https://wa.me/${WA}" target="_blank" rel="noopener">WhatsApp</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#catalog">Catalogue</a> / ${m}</div>
+
+  <div class="hero">
+    <div class="shot"><span class="tag">REF ${seriesOf(m)}</span><img src="../images_jpg/${m}.jpg" alt="Diesel common rail injector ${m} — the exact unit we stock" width="1080" height="1080" loading="eager"></div>
+    <div>
+      <div class="eyebrow">Common rail · diesel injector</div>
+      <h1>${m}</h1>
+      <div class="oe">Cross-reference &nbsp;${spaced(m)}</div>
+      <table class="spec">
+        <tr><td>Part number</td><td><strong>${m}</strong></td></tr>
+        <tr><td>Cross-reference</td><td>${spaced(m)}</td></tr>
+        <tr><td>System</td><td>Common rail (diesel)</td></tr>
+        <tr><td>Series</td><td>${seriesOf(m)} family</td></tr>
+        <tr><td>Condition</td><td>New</td></tr>
+        <tr><td>Packing</td><td>Neutral packing (no third-party branding)</td></tr>
+        ${appRows}
+      </table>
+      <div class="cta">
+        <a class="btn" href="../index.html?model=${m}#contact">Request quotation</a>
+        <a class="btn ghost" href="https://wa.me/${WA}?text=${encodeURIComponent('Hello, please quote this injector:\n' + m + '\nQuantity:')}" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <p class="note">Photo shows the exact unit we stock — not a stock image.<br>More series available than listed online. Email ${EMAIL} if your number is not shown.</p>
+    </div>
+  </div>
+
+  ${notes ? `<section><h2>Notes</h2><p style="font-size:.92rem;color:#C6CDCA">${esc(notes)}</p></section>` : ''}
+
+  <section>
+    <h2>Other references in the ${seriesOf(m)} series</h2>
+    <div class="related">
+      ${sib.map(s => `<a class="rcard" href="${s}.html"><img src="../images_jpg/${s}.jpg" alt="Common rail injector ${s}" loading="lazy" width="300" height="300"><span>${s}</span></a>`).join('\n      ')}
+    </div>
+  </section>
+
+  <section>
+    <h2>Before you order</h2>
+    <p style="font-size:.92rem;color:#C6CDCA;max-width:70ch">Send a photo of the laser marking on your old injector. We confirm the reference against your engine before quoting, so you do not receive a part that does not fit. Mixed models in one order are accepted. Quotation within 24 hours.</p>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  ${esc(COMPANY)} · Henan, China<br>
+  WhatsApp +86 191 3718 0477 · Email <a href="mailto:${EMAIL}">${EMAIL}</a><br>
+  <a href="../index.html">← Back to catalogue</a>
+</div></footer>
+</body>
+</html>
+`;
+}
+
+// --- write pages ---
+let n = 0;
+for (const m of MODELS) {
+  fs.writeFileSync(path.join(ROOT, 'injectors', `${m}.html`), page(m), 'utf8');
+  n++;
+}
+
+// --- sitemap ---
+const urls = [
+  { loc: `${SITE}/`, pr: '1.0', cf: 'daily' },
+  ...MODELS.map(m => ({ loc: `${SITE}/injectors/${m}.html`, pr: '0.8', cf: 'monthly' }))
+];
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(u => `  <url>
+    <loc>${u.loc}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>${u.cf}</changefreq>
+    <priority>${u.pr}</priority>
+  </url>`).join('\n')}
+</urlset>
+`;
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
+
+// --- robots ---
+fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *
+Allow: /
+Disallow: /thanks.html
+
+Sitemap: ${SITE}/sitemap.xml
+`, 'utf8');
+
+console.log(`pages written: ${n}`);
+console.log(`sitemap urls: ${urls.length}`);
+console.log(`models with verified apps: ${MODELS.filter(m => (META[m] || {}).verified).length}`);
