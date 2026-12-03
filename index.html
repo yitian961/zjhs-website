@@ -34,7 +34,7 @@
   .lang-switch button.active { background: var(--accent); color: #1a2332; }
 
   /* Hero */
-  .hero { background: linear-gradient(135deg, #1a2332 0%, #2c3a52 60%, #3d4f6e 100%); color: #fff; text-align: center; padding: 74px 24px 60px; }
+  .hero { background: linear-gradient(135deg, rgba(26,35,50,.90) 0%, rgba(26,35,50,.80) 55%, rgba(26,35,50,.90) 100%), url('assets/hero-bg.jpg') center center / cover no-repeat; color: #fff; text-align: center; padding: 74px 24px 60px; }
   .hero h1 { font-size: 2.2rem; margin-bottom: 14px; font-weight: 800; }
   .hero h1 em { color: var(--accent); font-style: normal; }
   .hero p { max-width: 660px; margin: 0 auto 28px; font-size: 1.05rem; opacity: .85; }
@@ -382,6 +382,12 @@
     const s = new URLSearchParams(location.search).get('sharecode');
     return s ? '?sharecode=' + encodeURIComponent(s) : '';
   })();
+
+  // WorkBuddy share links require the access code on every asset request
+  if (SHARE_Q) {
+    document.querySelector('.hero').style.backgroundImage =
+      "linear-gradient(135deg, rgba(26,35,50,.90) 0%, rgba(26,35,50,.80) 55%, rgba(26,35,50,.90) 100%), url('assets/hero-bg.jpg" + SHARE_Q + "')";
+  }
 
   // ---------- Analytics ----------
   if (CONFIG.GA_MEASUREMENT_ID) {
