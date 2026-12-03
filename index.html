@@ -469,11 +469,12 @@
         <p data-i18n="inqSideP">We reply within 24 hours with pricing and shipping options for your quantity.</p>
         <div class="contact">
           WhatsApp &nbsp; +86 191 3718 0477<br>
-          Email &nbsp; <a href="mailto:Ericzhongjin2024@163.com">Ericzhongjin2024@163.com</a>
+          Email &nbsp; <a href="mailto:1544283815@qq.com">1544283815@qq.com</a>
         </div>
       </div>
-      <form class="form" id="inqForm" name="enquiry" method="POST" action="https://formsubmit.co/Ericzhongjin2024@163.com">
+      <form class="form" id="inqForm" name="enquiry" method="POST" action="https://formsubmit.co/1544283815@qq.com">
         <input type="hidden" name="_next" value="https://yitianshiyan.ccwu.cc/thanks.html">
+        <input type="hidden" name="_cc" value="19939505237@163.com">
         <input type="hidden" name="_subject" value="New enquiry - Zhongjin Hongsheng">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_replyto" id="replyto" value="">
@@ -885,13 +886,14 @@
   document.getElementById('leadSource').value=(params.get('utm_source')||params.get('ref')||document.referrer||'Direct').slice(0,200);
   // ---------- Form submission via FormSubmit (replaces unregistered Netlify Forms) ----------
   const inqFormEl=document.getElementById('inqForm');
-  const FS_ENDPOINT='https://formsubmit.co/ajax/Ericzhongjin2024@163.com';
+  const FS_ENDPOINT='https://formsubmit.co/ajax/1544283815@qq.com';
   inqFormEl.addEventListener('submit',async function(e){
     e.preventDefault();
     const fd=new FormData(this);
     if((fd.get('_gotcha')||'').trim()) return; // honeypot: silently drop bots
     const payload={
       _subject:'New enquiry - '+(fd.get('name')||'Unknown'),
+      _cc:'19939505237@163.com',
       _replyto:fd.get('email')||'',
       name:fd.get('name')||'', company:fd.get('company')||'', country:fd.get('country')||'',
       email:fd.get('email')||'', models:fd.get('models')||'', quantity:fd.get('quantity')||'',
@@ -909,7 +911,7 @@
       btn.disabled=false; btn.textContent=oldLabel;
       let hint=this.querySelector('.send-hint');
       if(!hint){hint=document.createElement('p');hint.className='send-hint';this.appendChild(hint)}
-      hint.textContent='Could not send automatically. Please email Ericzhongjin2024@163.com or WhatsApp +86 191 3718 0477.';
+      hint.textContent='Could not send automatically. Please email 1544283815@qq.com or WhatsApp +86 191 3718 0477.';
     }
   });
   document.getElementById('waTop').addEventListener('click',()=>track('whatsapp_click',{place:'header'}));
