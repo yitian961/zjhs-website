@@ -225,6 +225,8 @@
   .form .send{grid-column:1/-1;justify-self:start;font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;background:var(--signal);color:#fff;border:1px solid var(--signal);padding:14px 34px;cursor:pointer;transition:background .15s}
   .form .send:hover{background:var(--signal-dk)}
   .form .note{grid-column:1/-1;font-family:var(--mono);font-size:.66rem;color:var(--steel)}
+  .form .send-hint{grid-column:1/-1;font-family:var(--mono);font-size:.7rem;color:var(--signal);line-height:1.6}
+  .form .send:disabled{opacity:.6;cursor:wait}
   .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
 
   /* ---------- Footer ---------- */
@@ -470,10 +472,13 @@
           Email &nbsp; <a href="mailto:Ericzhongjin2024@163.com">Ericzhongjin2024@163.com</a>
         </div>
       </div>
-      <form class="form" id="inqForm" name="enquiry" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/thanks.html">
-        <input type="hidden" name="form-name" value="enquiry">
+      <form class="form" id="inqForm" name="enquiry" method="POST" action="https://formsubmit.co/Ericzhongjin2024@163.com">
+        <input type="hidden" name="_next" value="https://yitianshiyan.ccwu.cc/thanks.html">
+        <input type="hidden" name="_subject" value="New enquiry - Zhongjin Hongsheng">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_replyto" id="replyto" value="">
         <input type="hidden" name="leadSource" id="leadSource" value="Direct">
-        <div class="hp"><label data-i18n="botLabel">Do not fill this out:</label><input name="bot-field"></div>
+        <div class="hp"><label data-i18n="botLabel">Do not fill this out:</label><input name="_gotcha" tabindex="-1" autocomplete="off"></div>
         <div><label for="n" data-i18n="iName">Name *</label><input id="n" name="name" required placeholder="Your name"></div>
         <div><label for="co" data-i18n="iCompany">Company</label><input id="co" name="company" placeholder="Optional"></div>
         <div><label for="cy" data-i18n="iCountry">Country *</label><input id="cy" name="country" required placeholder="e.g. Madagascar"></div>
@@ -878,7 +883,35 @@
 
   // ---------- Lead source + form tracking ----------
   document.getElementById('leadSource').value=(params.get('utm_source')||params.get('ref')||document.referrer||'Direct').slice(0,200);
-  document.getElementById('inqForm').addEventListener('submit',()=>track('form_submit',{}));
+  // ---------- Form submission via FormSubmit (replaces unregistered Netlify Forms) ----------
+  const inqFormEl=document.getElementById('inqForm');
+  const FS_ENDPOINT='https://formsubmit.co/ajax/Ericzhongjin2024@163.com';
+  inqFormEl.addEventListener('submit',async function(e){
+    e.preventDefault();
+    const fd=new FormData(this);
+    if((fd.get('_gotcha')||'').trim()) return; // honeypot: silently drop bots
+    const payload={
+      _subject:'New enquiry - '+(fd.get('name')||'Unknown'),
+      _replyto:fd.get('email')||'',
+      name:fd.get('name')||'', company:fd.get('company')||'', country:fd.get('country')||'',
+      email:fd.get('email')||'', models:fd.get('models')||'', quantity:fd.get('quantity')||'',
+      message:fd.get('message')||'', leadSource:fd.get('leadSource')||'Direct'
+    };
+    const btn=this.querySelector('button[type=submit]'); const oldLabel=btn.textContent;
+    btn.disabled=true; btn.textContent='Sending…';
+    try{
+      const res=await fetch(FS_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
+      const data=await res.json();
+      if(String(data.success)!=='true') throw new Error(data.message||'Submit failed');
+      track('form_submit',{});
+      location.href='https://yitianshiyan.ccwu.cc/thanks.html';
+    }catch(err){
+      btn.disabled=false; btn.textContent=oldLabel;
+      let hint=this.querySelector('.send-hint');
+      if(!hint){hint=document.createElement('p');hint.className='send-hint';this.appendChild(hint)}
+      hint.textContent='Could not send automatically. Please email Ericzhongjin2024@163.com or WhatsApp +86 191 3718 0477.';
+    }
+  });
   document.getElementById('waTop').addEventListener('click',()=>track('whatsapp_click',{place:'header'}));
   document.getElementById('cwa').addEventListener('click',()=>track('whatsapp_click',{place:'cart'}));
 
