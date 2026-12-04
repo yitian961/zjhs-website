@@ -293,6 +293,16 @@
   .cartin .acts .wa{border-color:var(--signal);color:var(--signal)}
   .cartin .acts a:hover,.cartin .acts button:hover{border-color:var(--signal);color:var(--signal)}
 
+  /* ---------- Floating WhatsApp ---------- */
+  .fab{position:fixed;right:18px;bottom:18px;z-index:160;display:inline-flex;align-items:center;gap:9px;
+    background:var(--signal);color:#fff;padding:12px 16px;text-decoration:none;
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+    box-shadow:0 8px 26px rgba(14,18,20,.28);transition:bottom .2s,background .16s,transform .16s}
+  .fab:hover{background:var(--signal-dk);color:#fff;transform:translateY(-2px)}
+  .fab.lifted{bottom:96px}
+  .fab svg{flex:none;width:18px;height:18px;fill:currentColor}
+  @media(max-width:560px){.fab{right:14px;bottom:14px;padding:11px 13px;font-size:.62rem}.fab.lifted{bottom:104px}}
+
   /* ---------- Lightbox / News modal ---------- */
   .lb{display:none;position:fixed;inset:0;z-index:200;background:rgba(14,18,20,.94);align-items:center;justify-content:center;flex-direction:column;padding:24px}
   .lb.show{display:flex}
@@ -575,6 +585,11 @@
     </div>
   </div>
 </div>
+
+<a class="fab" id="waFab" href="https://wa.me/8619137180477?text=Hello%2C%20I%27d%20like%20to%20enquire%20about%20diesel%20common%20rail%20injectors.%20Please%20send%20your%20catalogue%20and%20prices." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.16 8.16 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.25 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.13-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.6c.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.3Z"/></svg>
+  WhatsApp
+</a>
 
 <div class="lb" id="lb">
   <button class="x" id="lbx" type="button" aria-label="Close">×</button>
@@ -908,13 +923,12 @@
     const card=btn.closest('.card'), add=card.querySelector('.add');
     add.textContent=t('added'); card.classList.add('added');
     btn.textContent=t('added'); btn.disabled=true;
-    cartn.textContent=cart.size; cartbar.classList.toggle('show',cart.size>0); inquiryLinks();
+    syncCart();
   };
   window.pick=(m,btn)=>{
     if(cart.has(m)){cart.delete(m);btn.textContent=t('add')}else{cart.add(m);btn.textContent=t('added');track('add_to_inquiry',{model:m})}
     btn.closest('.card').classList.toggle('added',cart.has(m));
-    cartn.textContent=cart.size; cartbar.classList.toggle('show',cart.size>0);
-    inquiryLinks();
+    syncCart();
   };
   window.zoom=m=>{document.getElementById('lbi').src='images_jpg/'+m+'.jpg'+SHARE_Q;document.getElementById('lbc').textContent=m;document.getElementById('lb').classList.add('show');track('view_model',{model:m})};
   const closeLb=()=>document.getElementById('lb').classList.remove('show');
@@ -923,7 +937,14 @@
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLb();document.getElementById('modal').classList.remove('show')}});
   search.oninput=render;
   document.getElementById('fill').onclick=()=>{if(cart.size)document.getElementById('pn').value=[...cart].join(', ');document.getElementById('inquiry').scrollIntoView({behavior:'smooth'});track('fill_form',{})};
-  document.getElementById('clear').onclick=()=>{cart.clear();cartn.textContent=0;cartbar.classList.remove('show');render();inquiryLinks()};
+  document.getElementById('clear').onclick=()=>{cart.clear();render();syncCart()};
+  const waFab=document.getElementById('waFab');
+  function syncCart(){
+    cartn.textContent=cart.size;
+    cartbar.classList.toggle('show',cart.size>0);
+    if(waFab) waFab.classList.toggle('lifted',cart.size>0);
+    inquiryLinks();
+  }
   function inquiryLinks(){
     const list=[...cart].join(', ');
     document.getElementById('cwa').href='https://wa.me/8619137180477?text='+encodeURIComponent('Hello, please quote these injectors:\n'+list+'\nQty each:');
@@ -990,6 +1011,18 @@
   buildCats(); renderNews(); render(); inquiryLinks();
   applyLang(I18N[savedLang] ? savedLang : 'en');
   document.querySelectorAll('#langSwitch button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
+  if (waFab) waFab.addEventListener('click',()=>track('whatsapp_click',{place:'floating'}));
+  // Deep link from a model landing page: prefill the enquiry form with that part number.
+  const qModel=params.get('model');
+  if(qModel && MODELS.includes(qModel)){
+    const pnEl=document.getElementById('pn');
+    if(pnEl){
+      pnEl.value=qModel;
+      track('model_page_enquiry',{model:qModel});
+      const target=document.getElementById('inquiry');
+      if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  }
   if (location.hash === '#catalog') openCatalog(false);
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9e5b24144f974f84be752887ee5fdf57"}'></script><!-- End Cloudflare Web Analytics -->
