@@ -120,13 +120,20 @@
 
   /* ---------- Catalog (locked by default) ---------- */
   .gate{display:none;border:1px dashed var(--line);background:rgba(255,255,255,.6);padding:40px 28px;text-align:center}
-  .catalog-locked .toolbar,.catalog-locked .count,.catalog-locked .grid,.catalog-locked .xref{display:none}
-  .catalog-locked .gate{display:block}
+  .catalog-collapsed .toolbar,.catalog-collapsed .count,.catalog-collapsed .grid,.catalog-collapsed .xref{display:none}
+  .catalog-collapsed .gate{display:block}
   .gate .gl{font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--signal)}
   .gate h3{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:clamp(1.8rem,4vw,2.8rem);margin:12px 0}
   .gate p{font-size:.92rem;color:#5a6368;max-width:520px;margin:0 auto 22px}
   .gate .btn-solid{cursor:pointer}
+  /* Collapsed state: one dense line of every part number, always readable */
+  .quicklist{border:1px solid var(--line);background:#fff;padding:16px 18px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+  .quicklist .ql-label{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--steel);width:100%;margin-bottom:4px}
+  .quicklist a{font-family:var(--mono);font-size:.76rem;color:var(--ink);border-bottom:1px solid transparent;padding:1px 0}
+  .quicklist a:hover{color:var(--signal);border-color:var(--signal)}
+  .quicklist .ql-more{font-family:var(--mono);font-size:.7rem;color:var(--steel);width:100%;margin-top:6px}
   .toolbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+  .cat-toggle{display:flex;justify-content:flex-end;margin-bottom:14px}
   .search{position:relative;flex:1;min-width:260px}
   .search input{width:100%;font-family:var(--mono);font-size:.9rem;padding:14px 16px 14px 42px;border:1px solid var(--line);background:#fff;color:var(--ink);outline:none;transition:border-color .15s}
   .search input:focus{border-color:var(--signal)}
@@ -156,7 +163,7 @@
   .card.added .add{background:var(--signal);border-color:var(--signal);color:#fff}
   .noresult{grid-column:1/-1;font-family:var(--mono);font-size:.9rem;color:var(--steel);padding:44px 0;text-align:center;border:1px dashed var(--line)}
   .noresult b{color:var(--signal)}
-  .hide-cat{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;background:none;border:none;color:var(--steel);cursor:pointer;border-bottom:1px solid var(--line);padding:2px 0;margin-left:auto}
+  .hide-cat{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;background:none;border:none;color:var(--steel);cursor:pointer;border-bottom:1px solid var(--line);padding:2px 0}
   .hide-cat:hover{color:var(--signal);border-color:var(--signal)}
 
   /* ---------- Cross-reference / category rail (catalog) ---------- */
@@ -409,21 +416,20 @@
   </div>
 </section>
 
-<section class="sect grid-bg catalog-locked" id="catalog">
+<section class="sect grid-bg" id="catalog">
   <div class="inner">
     <div class="sect-head">
       <div><div class="idx" data-i18n="idx1">01 — Catalogue</div><h2 data-i18n="h2cat">Part number index</h2></div>
       <p data-i18n="catSub">Search by part number, isolate a series prefix, then add models to your enquiry list.</p>
     </div>
     <div class="gate" id="gate">
-      <div class="gl" data-i18n="gateL">Restricted view</div>
-      <h3 data-i18n="gateH">Open the part number index</h3>
-      <p data-i18n="gateP">The 102 listed part numbers are hidden here. Open the catalogue to search, filter and build an enquiry list.</p>
-      <button class="btn btn-solid" data-open-catalog data-i18n="gateBtn">Open catalogue ↗</button>
+      <div class="quicklist" id="quicklist"></div>
+    </div>
+    <div class="cat-toggle">
+      <button class="hide-cat" id="hideCat" data-i18n="hideCat">Collapse catalogue</button>
     </div>
     <div class="toolbar">
       <div class="search"><input id="search" type="text" data-i18n-ph="searchPh" placeholder="Search by part number, e.g. 0 445 110 011" autocomplete="off" aria-label="Search part number"></div>
-      <button class="hide-cat" id="hideCat" data-i18n="hideCat">Hide catalogue</button>
     </div>
     <div class="xref" id="xref">
       <div class="blk">
@@ -677,7 +683,7 @@
       tbDrawingTitle:"Drawing title", tbDrawingVal:"Common Rail Injector Catalogue", tbDwg:"Dwg no.", tbRev:"Revision", tbSupplier:"Supplier",
       idx1:"01 — Catalogue", h2cat:"Part number index", catSub:"Search by part number, isolate a series prefix, then add models to your enquiry list.",
       gateL:"Restricted view", gateH:"Open the part number index", gateP:"The 102 listed part numbers are hidden here. Open the catalogue to search, filter and build an enquiry list.", gateBtn:"Open catalogue ↗",
-      searchPh:"Search by part number, e.g. 0 445 110 011", hideCat:"Hide catalogue", shownSuffix:"of 102 references shown", allModels:"All models",
+      searchPh:"Search by part number, e.g. 0 445 110 011", hideCat:"Collapse catalogue", showCat:"Expand catalogue", qlLabel:"All 102 part numbers", qlMore:"+{n} more — expand the catalogue to search and filter", shownSuffix:"of 102 references shown", allModels:"All models",
       browseTag:"Browse by series prefix", brandTag:"Cross-reference by brand",
       specOpen:"Spec sheet +", specClose:"Close spec −", spSeries:"Series", spSystem:"System", spFit:"Application", spPhoto:"Photo", spVerify:"Confirm with us — send the marking on your old injector", spReal:"Real product photo",
       noBrandTitle:"Not in the online list yet", noBrandBtn:"Send us your number for a cross-reference check ↗",
@@ -713,7 +719,7 @@
       tbDrawingTitle:"图纸名称", tbDrawingVal:"共轨喷油器目录", tbDwg:"图号", tbRev:"版本", tbSupplier:"供应商",
       idx1:"01 — 产品目录", h2cat:"零件号索引", catSub:"按零件号搜索、按系列前缀筛选，再把型号加入询价清单。",
       gateL:"受限视图", gateH:"打开零件号索引", gateP:"此处隐藏了 102 个在列零件号。打开产品目录即可搜索、筛选并生成询价清单。", gateBtn:"打开产品目录 ↗",
-      searchPh:"按零件号搜索，如 0 445 110 011", hideCat:"收起产品目录", shownSuffix:"/ 共 102 个参考号", allModels:"全部型号",
+      searchPh:"按零件号搜索，如 0 445 110 011", hideCat:"收起产品目录", showCat:"展开产品目录", qlLabel:"全部 102 个零件号", qlMore:"另有 {n} 个 — 展开产品目录可搜索与筛选", shownSuffix:"/ 共 102 个参考号", allModels:"全部型号",
       browseTag:"按系列前缀浏览", brandTag:"按品牌交叉参考",
       specOpen:"规格档案 +", specClose:"收起规格 −", spSeries:"系列", spSystem:"系统", spFit:"适配机型", spPhoto:"图片", spVerify:"请发旧喷油器上的刻印，我们为您确认", spReal:"产品实拍",
       noBrandTitle:"该品牌型号暂未列入在线目录", noBrandBtn:"发编号给我们做交叉参考 ↗",
@@ -749,7 +755,7 @@
       tbDrawingTitle:"Título del plano", tbDrawingVal:"Catálogo de inyectores common rail", tbDwg:"N.º plano", tbRev:"Revisión", tbSupplier:"Proveedor",
       idx1:"01 — Catálogo", h2cat:"Índice de referencias", catSub:"Busque por referencia, filtre por serie y añada modelos a su consulta.",
       gateL:"Vista restringida", gateH:"Abrir el índice de referencias", gateP:"Aquí se ocultan las 102 referencias listadas. Abra el catálogo para buscar, filtrar y preparar su consulta.", gateBtn:"Abrir catálogo ↗",
-      searchPh:"Buscar por referencia, p. ej. 0 445 110 011", hideCat:"Ocultar catálogo", shownSuffix:"de 102 referencias", allModels:"Todos los modelos",
+      searchPh:"Buscar por referencia, p. ej. 0 445 110 011", hideCat:"Contraer catálogo", showCat:"Expandir catálogo", qlLabel:"Las 102 referencias", qlMore:"+{n} más — expanda el catálogo para buscar y filtrar", shownSuffix:"de 102 referencias", allModels:"Todos los modelos",
       browseTag:"Explorar por prefijo de serie", brandTag:"Equivalencias por marca",
       specOpen:"Ficha técnica +", specClose:"Cerrar ficha −", spSeries:"Serie", spSystem:"Sistema", spFit:"Aplicación", spPhoto:"Foto", spVerify:"Confirme con nosotros — envíe el grabado del inyector usado", spReal:"Foto real del producto",
       noBrandTitle:"Aún no listado en el catálogo online", noBrandBtn:"Envíenos su número para verificar equivalencias ↗",
@@ -785,7 +791,7 @@
       tbDrawingTitle:"Titre du plan", tbDrawingVal:"Catalogue d'injecteurs common rail", tbDwg:"N° de plan", tbRev:"Révision", tbSupplier:"Fournisseur",
       idx1:"01 — Catalogue", h2cat:"Index des références", catSub:"Recherchez par référence, filtrez par série, puis ajoutez des modèles à votre demande.",
       gateL:"Vue restreinte", gateH:"Ouvrir l'index des références", gateP:"Les 102 références listées sont masquées ici. Ouvrez le catalogue pour rechercher, filtrer et préparer votre demande.", gateBtn:"Ouvrir le catalogue ↗",
-      searchPh:"Rechercher par référence, ex. 0 445 110 011", hideCat:"Masquer le catalogue", shownSuffix:"sur 102 références", allModels:"Tous les modèles",
+      searchPh:"Rechercher par référence, ex. 0 445 110 011", hideCat:"Réduire le catalogue", showCat:"Déplier le catalogue", qlLabel:"Les 102 références", qlMore:"+{n} autres — déplier le catalogue pour rechercher et filtrer", shownSuffix:"sur 102 références", allModels:"Tous les modèles",
       browseTag:"Parcourir par préfixe de série", brandTag:"Équivalences par marque",
       specOpen:"Fiche technique +", specClose:"Fermer la fiche −", spSeries:"Série", spSystem:"Système", spFit:"Application", spPhoto:"Photo", spVerify:"Confirmez avec nous — envoyez le gravure de l'ancien injecteur", spReal:"Photo réelle du produit",
       noBrandTitle:"Pas encore listé dans le catalogue en ligne", noBrandBtn:"Envoyez-nous votre numéro pour vérification ↗",
@@ -825,23 +831,53 @@
     document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
     document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
     document.querySelectorAll('#langSwitch button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    if(window.syncCatBtn) window.syncCatBtn();
     buildCats(); renderNews(); render();
     track('language_change', { language: lang });
   }
 
-  // ---------- Catalog lock ----------
+  // ---------- Catalog expand / collapse ----------
+  // The catalogue is visible by default: a buyer arriving with a part number
+  // must be able to find it immediately. Collapsing keeps the section short
+  // and shows a dense one-line index instead of a blocking screen.
   const catalogEl = document.getElementById('catalog');
   const params = new URLSearchParams(location.search);
-  function openCatalog(scroll) {
-    if (!catalogEl.classList.contains('catalog-locked')) { if (scroll) catalogEl.scrollIntoView({behavior:'smooth'}); return; }
-    catalogEl.classList.remove('catalog-locked');
+  function renderQuickList(){
+    const el=document.getElementById('quicklist');
+    if(!el) return;
+    const list=visible();
+    const shown=Math.min(list.length,36);
+    el.innerHTML='<span class="ql-label">'+t('qlLabel')+'</span>'+
+      list.slice(0,shown).map(m=>'<a href="injectors/'+m+'.html">'+m+'</a>').join('')+
+      (list.length>shown?'<span class="ql-more">'+t('qlMore').replace('{n}',list.length-shown)+'</span>':'');
+  }
+  function openCatalog(scroll){
+    if(!catalogEl.classList.contains('catalog-collapsed')){ if(scroll) catalogEl.scrollIntoView({behavior:'smooth'}); return; }
+    catalogEl.classList.remove('catalog-collapsed');
     render();
     track('catalog_open', {});
-    if (scroll) catalogEl.scrollIntoView({behavior:'smooth'});
+    if(scroll) catalogEl.scrollIntoView({behavior:'smooth'});
   }
-  function hideCatalog() { catalogEl.classList.add('catalog-locked'); track('catalog_hide', {}); }
+  function hideCatalog(){
+    catalogEl.classList.add('catalog-collapsed');
+    renderQuickList();
+    track('catalog_hide', {});
+  }
+  function toggleCatalog(){
+    if(catalogEl.classList.contains('catalog-collapsed')) openCatalog(true);
+    else { hideCatalog(); catalogEl.scrollIntoView({behavior:'smooth',block:'start'}); }
+    syncCatBtn();
+  }
   document.querySelectorAll('[data-open-catalog]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); openCatalog(true); }));
-  document.getElementById('hideCat').addEventListener('click', hideCatalog);
+  const hideCatBtn=document.getElementById('hideCat');
+  hideCatBtn.addEventListener('click', toggleCatalog);
+  // Keep the button label in sync with the current state.
+  function syncCatBtn(){
+    const collapsed = catalogEl.classList.contains('catalog-collapsed');
+    hideCatBtn.textContent = collapsed ? t('showCat') : t('hideCat');
+    hideCatBtn.setAttribute('data-i18n', collapsed ? 'showCat' : 'hideCat');
+  }
+  window.syncCatBtn = syncCatBtn;
 
   // ---------- Catalog core ----------
   const grid=document.getElementById('grid'), cats=document.getElementById('cats'),
@@ -887,7 +923,7 @@
     });
   }
   function render(){
-    if (catalogEl.classList.contains('catalog-locked')) return;
+    if(catalogEl.classList.contains('catalog-collapsed')){ renderQuickList(); return; }
     const list=visible(); shown.textContent=list.length;
     if(!list.length){
       grid.innerHTML = brand!=='ALL'
@@ -1017,7 +1053,7 @@
   // ---------- Init ----------
   let savedLang = params.get('lang') || 'en';
   if (!I18N[savedLang]) { try { savedLang = localStorage.getItem('zjhs-lang') || 'en'; } catch (e) { savedLang = 'en'; } }
-  buildCats(); renderNews(); render(); inquiryLinks();
+  buildCats(); renderNews(); render(); inquiryLinks(); syncCatBtn();
   applyLang(I18N[savedLang] ? savedLang : 'en');
   document.querySelectorAll('#langSwitch button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
   if (waFab) waFab.addEventListener('click',()=>track('whatsapp_click',{place:'floating'}));
