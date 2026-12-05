@@ -43,8 +43,68 @@ function siblings(m, limit = 6) {
   return pick.slice(0, limit);
 }
 
+// Nearest models outside the current series prefix — adds cross-series internal
+// links so crawlers can reach every page from every other page.
+function neighbours(m, limit = 4) {
+  const same = MODELS.filter(x => x !== m && seriesOf(x) !== seriesOf(m));
+  const idx = MODELS.indexOf(m);
+  const after = same.filter(x => MODELS.indexOf(x) > idx);
+  const before = same.filter(x => MODELS.indexOf(x) < idx);
+  return [...after.slice(0, Math.ceil(limit / 2)), ...before.slice(-Math.floor(limit / 2))].slice(0, limit);
+}
+
+// Human-readable series label, e.g. 04451106 -> "04451106 series"
+function seriesLabel(s) {
+  return `${s} series`;
+}
+
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// FAQ items are model-aware where possible. Everything here is written to be
+// truthful about how we work (no fitment claims we cannot back with a
+// verified part number), so no model needs external data to render them.
+function faqItems(m, apps) {
+  const s = seriesOf(m);
+  const oe = spaced(m);
+  const appAnswer = apps.length
+    ? `This reference is used on ${apps.join(', ')}. Send a photo of the engraved marking on your old injector and we confirm the fitment against your engine before quoting.`
+    : `We do not publish fitment lists without checking them against a real part, because a wrong fitment means a return. Send a photo of the laser marking on your old injector and we confirm the application before quoting.`;
+  return [
+    {
+      q: `What is the cross-reference for injector ${m}?`,
+      a: `The Bosch cross-reference for ${m} is ${oe}. The same unit is often supplied by other brands under their own numbering, so the cross-reference is the safest way to match a part when your supplier uses a different reference system.`
+    },
+    {
+      q: `Which vehicles does ${m} fit?`,
+      a: appAnswer
+    },
+    {
+      q: `How do I confirm ${m} is the right injector for my engine?`,
+      a: `Read the number engraved on the body or on the old injector and send us a clear photo of it. We compare that marking with the ${s} family and with the engine you tell us, then confirm in writing before you pay. No guessing, no part that arrives and does not fit.`
+    },
+    {
+      q: `Are your injectors new or used?`,
+      a: `New. Every unit we ship is brand new and unused. We inspect the outer finish of each injector before packing and confirm the model and quantity against your order list before dispatch.`
+    },
+    {
+      q: `How is the injector packed for shipping?`,
+      a: `Neutral packing — plain boxes and bags with no third-party branding, so there is no trademark issue at your end and no clearance problem on import. Parts are packed securely for international transit so they arrive in good condition.`
+    },
+    {
+      q: `How long does a quotation take?`,
+      a: `Quotation within 24 hours once we have the part number or the photo of your old unit. You receive pricing and shipping options for your quantity, and we accept mixed models in one order.`
+    },
+    {
+      q: `Can I order several part numbers together?`,
+      a: `Yes. Mixed models in a single order are accepted, which is useful when you are topping up a workshop stock across several references. Send us the list with quantities and we will price the whole list in one quotation.`
+    },
+    {
+      q: `What if my part number is not listed on this site?`,
+      a: `The site lists the references we stock most often, but we supply more than are shown online. Email ${EMAIL} or send us the number on WhatsApp and we will check availability and quote it.`
+    }
+  ];
 }
 
 function page(m) {
@@ -53,6 +113,10 @@ function page(m) {
   const notes = meta.note ? String(meta.note) : '';
   const verified = meta.verified === true;
   const sib = siblings(m);
+  const near = neighbours(m);
+  const faq = faqItems(m, apps);
+  const s = seriesOf(m);
+  const oe = spaced(m);
 
   const title = `${m} Common Rail Injector | ${BRAND}`;
   const desc = apps.length
@@ -63,29 +127,66 @@ function page(m) {
     ? apps.map(a => `<tr><td>Application</td><td>${esc(a)}</td></tr>`).join('')
     : `<tr><td>Application</td><td class="muted">Send a photo of the old unit's laser marking — we verify the application before quoting.</td></tr>`;
 
-  const jsonld = JSON.stringify({
+  const faqHtml = faq.map(f => `
+      <div class="faq">
+        <h3>${esc(f.q)}</h3>
+        <p>${esc(f.a)}</p>
+      </div>`).join('\n');
+
+  // BreadcrumbList + FAQPage + Product in one graph
+  const jsonldGraph = {
     '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: `Diesel Common Rail Injector ${m}`,
-    sku: m,
-    mpn: m,
-    alternateName: spaced(m),
-    image: [`${SITE}/images_jpg/${m}.jpg`],
-    description: desc,
-    category: 'Diesel common rail fuel injector',
-    brand: { '@type': 'Brand', name: BRAND },
-    additionalProperty: [
-      { '@type': 'PropertyValue', name: 'Cross-reference', value: spaced(m) },
-      { '@type': 'PropertyValue', name: 'Fuel system', value: 'Common rail (diesel)' },
-      { '@type': 'PropertyValue', name: 'Packing', value: 'Neutral packing, no third-party branding' }
-    ],
-    offers: {
-      '@type': 'Offer',
-      url: pageUrl(m),
-      availability: 'https://schema.org/InStock',
-      seller: { '@type': 'Organization', name: COMPANY, url: SITE }
-    }
-  }, null, 1);
+    '@graph': [
+      {
+        '@type': 'Product',
+        '@id': `${pageUrl(m)}#product`,
+        name: `Diesel Common Rail Injector ${m}`,
+        sku: m,
+        mpn: m,
+        alternateName: oe,
+        image: [`${SITE}/images_jpg/${m}.jpg`],
+        description: desc,
+        category: 'Diesel common rail fuel injector',
+        brand: { '@type': 'Brand', name: BRAND },
+        additionalProperty: [
+          { '@type': 'PropertyValue', name: 'Cross-reference', value: oe },
+          { '@type': 'PropertyValue', name: 'Fuel system', value: 'Common rail (diesel)' },
+          { '@type': 'PropertyValue', name: 'Series', value: `${s} family` },
+          { '@type': 'PropertyValue', name: 'Condition', value: 'New' },
+          { '@type': 'PropertyValue', name: 'Packing', value: 'Neutral packing, no third-party branding' }
+        ],
+        offers: {
+          '@type': 'Offer',
+          url: pageUrl(m),
+          availability: 'https://schema.org/InStock',
+          itemCondition: 'https://schema.org/NewCondition',
+          priceCurrency: 'USD',
+          priceSpecification: { '@type': 'PriceSpecification', valueAddedTaxIncluded: false },
+          seller: { '@type': 'Organization', name: COMPANY, url: SITE }
+        }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl(m)}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+          { '@type': 'ListItem', position: 2, name: 'Catalogue', item: `${SITE}/#catalog` },
+          { '@type': 'ListItem', position: 3, name: `${s} series`, item: `${SITE}/#series` },
+          { '@type': 'ListItem', position: 4, name: m, item: pageUrl(m) }
+        ]
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl(m)}#faq`,
+        mainEntity: faq.map(f => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a }
+        }))
+      }
+    ]
+  };
+  const jsonld = JSON.stringify(jsonldGraph, null, 1);
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -147,6 +248,18 @@ h2{font-family:"Barlow Condensed",Impact,sans-serif;font-size:1.5rem;letter-spac
 .rcard:hover{border-color:var(--signal)}
 .rcard img{width:100%;height:auto;display:block;margin-bottom:8px;border-radius:2px}
 .rcard span{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.06em;color:var(--paper)}
+.intro p{font-size:.92rem;color:#C6CDCA;max-width:74ch;margin-bottom:12px}
+.intro strong{color:var(--paper)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;counter-reset:st}
+.steps li{border:1px solid var(--line);border-radius:3px;padding:16px 16px 16px 18px;background:var(--panel);counter-increment:st;position:relative}
+.steps li::before{content:counter(st);position:absolute;top:14px;right:14px;font-family:"IBM Plex Mono",monospace;font-size:1.5rem;color:var(--signal);opacity:.4;line-height:1}
+.steps strong{display:block;font-size:.86rem;margin-bottom:6px;color:var(--paper)}
+.steps span{display:block;font-size:.8rem;color:var(--steel);line-height:1.55}
+.faqs{display:grid;gap:14px}
+.faq{border:1px solid var(--line);border-left:2px solid var(--signal);border-radius:3px;padding:14px 16px;background:var(--panel)}
+.faq h3{font-size:.92rem;color:var(--paper);margin-bottom:7px;font-weight:600}
+.faq p{font-size:.85rem;color:#AEB7B3;line-height:1.65}
+h2.mt{margin-top:32px}
 footer{border-top:1px solid var(--line);padding:30px 0 100px;font-family:"IBM Plex Mono",monospace;font-size:.66rem;color:var(--steel);line-height:1.9}
 footer a:hover{color:var(--signal)}
 .fab{position:fixed;right:18px;bottom:18px;z-index:160;display:inline-flex;align-items:center;gap:9px;background:var(--signal);color:#15191C;padding:12px 16px;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;box-shadow:0 8px 26px rgba(0,0,0,.35);transition:transform .16s,background .16s}
@@ -167,19 +280,19 @@ footer a:hover{color:var(--signal)}
 </div></header>
 
 <main class="wrap">
-  <div class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#catalog">Catalogue</a> / ${m}</div>
+  <div class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#catalog">Catalogue</a> / <a href="../index.html#series">${s} series</a> / ${m}</div>
 
   <div class="hero">
-    <div class="shot"><span class="tag">REF ${seriesOf(m)}</span><img src="../images_jpg/${m}.jpg" alt="Diesel common rail injector ${m} — the exact unit we stock" width="1080" height="1080" loading="eager"></div>
+    <div class="shot"><span class="tag">REF ${s}</span><img src="../images_jpg/${m}.jpg" srcset="../images_thumb/${m}.jpg 300w, ../images_mid/${m}.jpg 600w, ../images_jpg/${m}.jpg 1080w" sizes="(max-width:820px) 92vw, 480px" alt="Diesel common rail injector ${m} — the exact unit we stock" width="1080" height="1080" loading="eager" fetchpriority="high"></div>
     <div>
       <div class="eyebrow">Common rail · diesel injector</div>
       <h1>${m}</h1>
-      <div class="oe">Cross-reference &nbsp;${spaced(m)}</div>
+      <div class="oe">Cross-reference &nbsp;${oe}</div>
       <table class="spec">
         <tr><td>Part number</td><td><strong>${m}</strong></td></tr>
-        <tr><td>Cross-reference</td><td>${spaced(m)}</td></tr>
+        <tr><td>Cross-reference</td><td>${oe}</td></tr>
         <tr><td>System</td><td>Common rail (diesel)</td></tr>
-        <tr><td>Series</td><td>${seriesOf(m)} family</td></tr>
+        <tr><td>Series</td><td>${s} family</td></tr>
         <tr><td>Condition</td><td>New</td></tr>
         <tr><td>Packing</td><td>Neutral packing (no third-party branding)</td></tr>
         ${appRows}
@@ -192,12 +305,41 @@ footer a:hover{color:var(--signal)}
     </div>
   </div>
 
+  <section class="intro">
+    <h2>About ${m}</h2>
+    <p>${m} is a diesel common rail injector from the ${s} family, supplied by ${esc(COMPANY)} in Henan, China. The Bosch cross-reference for this unit is <strong>${oe}</strong>. The photograph above is of the actual injector we ship, so what you receive is what you saw.</p>
+    <p>We are a trading company supplying diesel fuel injection parts — common rail injectors, nozzles and related components — to distributors, workshops and importers across Africa, South America and other markets. Every unit is checked before it leaves: the engraved marking is verified against your order, the outer finish is inspected, the parts are packed securely for international transit, and the model and quantity are confirmed against your list before dispatch.</p>
+    <p>${apps.length
+      ? `This reference is used on ${apps.join(', ')}. `
+      : `We do not publish a fitment list for ${m} without checking it against a real part, because a wrong fitment ends as a return and a return costs both of us. `}Send a photo of the laser marking on your old injector and we confirm the application against your engine before quoting. Mixed models in one order are accepted, and quotation is issued within 24 hours of receiving the part number or the photo.</p>
+  </section>
+
   ${notes ? `<section><h2>Notes</h2><p style="font-size:.92rem;color:#C6CDCA">${esc(notes)}</p></section>` : ''}
 
   <section>
-    <h2>Other references in the ${seriesOf(m)} series</h2>
+    <h2>Ordering ${m} — four steps</h2>
+    <ol class="steps">
+      <li><strong>Send the part number or a photo</strong><span>Either the reference itself or a clear photo of the marking on your old injector.</span></li>
+      <li><strong>We verify the reference</strong><span>We check the marking and the application with you, and confirm availability in writing.</span></li>
+      <li><strong>Pricing and shipping</strong><span>You get the unit price for your quantity, plus shipping options and packing details.</span></li>
+      <li><strong>Delivery</strong><span>After your confirmation, we dispatch to your country with the neutral packing described above.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Frequently asked about ${m}</h2>
+    <div class="faqs">${faqHtml}
+    </div>
+  </section>
+
+  <section>
+    <h2>Other references in the ${s} series</h2>
     <div class="related">
-      ${sib.map(s => `<a class="rcard" href="${s}.html"><img src="../images_jpg/${s}.jpg" alt="Common rail injector ${s}" loading="lazy" width="300" height="300"><span>${s}</span></a>`).join('\n      ')}
+      ${sib.map(x => `<a class="rcard" href="${x}.html"><img src="../images_thumb/${x}.jpg" alt="Common rail injector ${x}" loading="lazy" width="300" height="300"><span>${x}</span></a>`).join('\n      ')}
+    </div>
+    <h2 class="mt">Other part numbers we supply</h2>
+    <div class="related">
+      ${near.map(x => `<a class="rcard" href="${x}.html"><img src="../images_thumb/${x}.jpg" alt="Common rail injector ${x}" loading="lazy" width="300" height="300"><span>${x}</span></a>`).join('\n      ')}
     </div>
   </section>
 
@@ -230,17 +372,31 @@ for (const m of MODELS) {
 }
 
 // --- sitemap ---
+// Image entries are included per model page: product photos are how buyers
+// search for parts, and image search is a real traffic source for this trade.
 const urls = [
-  { loc: `${SITE}/`, pr: '1.0', cf: 'daily' },
-  ...MODELS.map(m => ({ loc: pageUrl(m), pr: '0.8', cf: 'monthly' }))
-];
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  { loc: `${SITE}/`, pr: '1.0', cf: 'daily', images: [] },
+  ...MODELS.map(m => ({
+    loc: pageUrl(m),
+    pr: '0.8',
+    cf: 'monthly',
+    images: [{
+      loc: `${SITE}/images_jpg/${m}.jpg`,
+      title: `${m} diesel common rail injector`,
+      caption: `Common rail injector ${m}, cross-reference ${spaced(m)} — the exact unit supplied by ${BRAND}`
+    }]
+  }))
+];const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls.map(u => `  <url>
     <loc>${u.loc}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>${u.cf}</changefreq>
-    <priority>${u.pr}</priority>
+    <priority>${u.pr}</priority>${u.images.length ? '\n' + u.images.map(im => `    <image:image>
+      <image:loc>${im.loc}</image:loc>
+      <image:title>${im.title.replace(/&/g, '&amp;')}</image:title>
+      <image:caption>${im.caption.replace(/&/g, '&amp;')}</image:caption>
+    </image:image>`).join('\n') : ''}
   </url>`).join('\n')}
 </urlset>
 `;

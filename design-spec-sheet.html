@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZJHS — 0445110 Technical Catalogue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --graphite:#15191c; --gunmetal:#22282d; --aluminium:#ecefec; --paper:#f7f8f6;
+    --signal:#ff5a1f; --signal-dk:#e2480f; --steel:#98a1a6; --ink:#1b2024;
+    --line:#cfd6d3; --linedk:#394248;
+    --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+    --sans:"IBM Plex Sans",Arial,sans-serif;
+    --cond:"Barlow Condensed","Arial Narrow",sans-serif;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:64px}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+  ::selection{background:var(--signal);color:#fff}
+  section,header{scroll-margin-top:64px}
+  .mono{font-family:var(--mono)}
+
+  /* ---------- Header ---------- */
+  .site-header{position:sticky;top:0;z-index:100;background:var(--graphite);color:#fff;border-bottom:1px solid var(--linedk)}
+  .hdr{max-width:1280px;margin:0 auto;padding:13px 24px;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+  .brand{font-family:var(--cond);font-weight:800;font-size:1.55rem;letter-spacing:.02em;line-height:1;text-transform:uppercase}
+  .brand b{color:var(--signal)}
+  .brand small{display:block;font-family:var(--mono);font-size:.56rem;letter-spacing:.22em;color:var(--steel);font-weight:400;margin-top:5px}
+  .hdr nav{display:flex;gap:22px;flex-wrap:wrap;margin-left:auto}
+  .hdr nav a{font-family:var(--mono);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--steel);padding:4px 0;border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
+  .hdr nav a:hover{color:#fff;border-color:var(--signal)}
+  .hdr .wa{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;border:1px solid var(--signal);color:var(--signal);padding:8px 13px;text-transform:uppercase;transition:background .15s,color .15s;white-space:nowrap}
+  .hdr .wa:hover{background:var(--signal);color:#fff}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;background-color:var(--graphite);
+    background-image:linear-gradient(rgba(255,255,255,.032) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.032) 1px,transparent 1px);
+    background-size:34px 34px;color:#fff}
+  .hero::after{content:"0445110";position:absolute;right:-2%;bottom:-9%;font-family:var(--cond);font-weight:800;font-size:clamp(9rem,24vw,22rem);line-height:.8;letter-spacing:-.03em;color:rgba(255,255,255,.035);pointer-events:none;white-space:nowrap}
+  .hero-in{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:72px 24px 0}
+  .eyebrow{font-family:var(--mono);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--signal);display:flex;align-items:center;gap:12px}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--signal)}
+  .hero h1{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:clamp(3rem,8.2vw,7.4rem);line-height:.86;letter-spacing:-.01em;margin:22px 0 20px}
+  .hero h1 .mark{color:var(--signal)}
+  .hero h1 .thin{-webkit-text-stroke:1px rgba(255,255,255,.7);color:transparent}
+  .hero .lead{max-width:600px;font-size:1.02rem;color:#b9c0c4;line-height:1.7}
+  .hero .lead b{color:#fff;font-weight:600}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin:32px 0 46px}
+  .btn{font-family:var(--mono);font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;padding:15px 26px;border:1px solid transparent;display:inline-block;transition:background .16s,color .16s,border-color .16s;cursor:pointer}
+  .btn-solid{background:var(--signal);color:#fff}
+  .btn-solid:hover{background:var(--signal-dk)}
+  .btn-ghost{border-color:var(--linedk);color:#fff}
+  .btn-ghost:hover{border-color:var(--signal);color:var(--signal)}
+  .stats{display:flex;gap:0;border-top:1px solid var(--linedk);border-bottom:1px solid var(--linedk);width:100%}
+  .stat{flex:1;padding:18px 20px 18px 0;border-right:1px solid var(--linedk)}
+  .stat:not(:first-child){padding-left:20px}
+  .stat:last-child{border-right:none}
+  .stat .n{font-family:var(--cond);font-weight:700;font-size:2.6rem;line-height:1;color:#fff}
+  .stat .n em{color:var(--signal);font-style:normal}
+  .stat .k{font-family:var(--mono);font-size:.63rem;letter-spacing:.16em;text-transform:uppercase;color:var(--steel);margin-top:7px}
+  .titleblock{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 24px 30px}
+  .tb{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;border:1px solid var(--linedk);margin-top:26px}
+  .tb div{padding:11px 14px;border-right:1px solid var(--linedk)}
+  .tb div:last-child{border-right:none}
+  .tb span{display:block;font-family:var(--mono);font-size:.55rem;letter-spacing:.18em;color:var(--steel);text-transform:uppercase}
+  .tb strong{display:block;font-family:var(--mono);font-size:.8rem;font-weight:500;color:#fff;margin-top:5px;letter-spacing:.04em}
+
+  /* ---------- Section frame ---------- */
+  .sect{padding:74px 24px}
+  .sect.grid-bg{background-color:var(--aluminium);
+    background-image:linear-gradient(rgba(21,25,28,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(21,25,28,.04) 1px,transparent 1px);
+    background-size:28px 28px}
+  .sect.white{background:var(--paper)}
+  .inner{max-width:1280px;margin:0 auto}
+  .sect-head{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+  .sect.grid-bg .sect-head{border-color:#bcc4c0}
+  .sect-head .idx{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;color:var(--signal);text-transform:uppercase}
+  .sect-head h2{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:clamp(2rem,4.5vw,3.4rem);line-height:.95;letter-spacing:-.005em}
+  .sect-head p{font-size:.9rem;color:var(--steel);max-width:430px;margin-left:auto}
+
+  /* ---------- Catalog ---------- */
+  .toolbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+  .search{position:relative;flex:1;min-width:260px}
+  .search input{width:100%;font-family:var(--mono);font-size:.9rem;padding:14px 16px 14px 42px;border:1px solid var(--line);background:#fff;color:var(--ink);outline:none;transition:border-color .15s}
+  .search input:focus{border-color:var(--signal)}
+  .search::before{content:"/";position:absolute;left:15px;top:50%;transform:translateY(-50%);font-family:var(--mono);color:var(--signal);font-size:1rem}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;padding:9px 12px;border:1px solid var(--line);background:#fff;color:var(--steel);cursor:pointer;transition:all .14s}
+  .chip:hover{border-color:var(--signal);color:var(--ink)}
+  .chip.active{background:var(--graphite);border-color:var(--graphite);color:#fff}
+  .count{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;color:var(--steel);text-transform:uppercase;margin-bottom:14px}
+  .count b{color:var(--signal);font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+  .card{position:relative;background:#fff;border:1px solid var(--line);transition:border-color .16s,transform .16s;display:flex;flex-direction:column}
+  .card:hover{border-color:var(--signal);transform:translateY(-2px)}
+  .card::before{content:"";position:absolute;top:-1px;left:-1px;width:0;height:2px;background:var(--signal);transition:width .2s;z-index:2}
+  .card:hover::before{width:34px}
+  .card .thumb{position:relative;cursor:zoom-in;border-bottom:1px solid var(--line);background:#fff;aspect-ratio:1;overflow:hidden}
+  .card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .card .ref{position:absolute;top:9px;left:9px;font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;background:rgba(21,25,28,.86);color:#fff;padding:4px 7px;z-index:1}
+  .card .meta{padding:13px 14px 14px;display:flex;flex-direction:column;gap:11px;flex:1}
+  .card .pn{font-family:var(--mono);font-size:1.06rem;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+  .add{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px;cursor:pointer;transition:all .14s;text-align:center}
+  .add:hover{border-color:var(--signal);color:var(--signal)}
+  .card.added .add{background:var(--signal);border-color:var(--signal);color:#fff}
+  .noresult{grid-column:1/-1;font-family:var(--mono);font-size:.9rem;color:var(--steel);padding:44px 0;text-align:center;border:1px dashed var(--line)}
+  .noresult b{color:var(--signal)}
+
+  /* ---------- Series ---------- */
+  .series{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line)}
+  .series .col{padding:34px}
+  .series .col:first-child{border-right:1px solid var(--line)}
+  .series p{font-size:.94rem;color:#4c555a;margin-bottom:13px}
+  .series p:last-child{margin-bottom:0}
+  .series .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .series .tags span{font-family:var(--mono);font-size:.76rem;border:1px solid var(--line);padding:7px 11px;color:var(--ink)}
+  .series .tags span.hi{border-color:var(--signal);color:var(--signal)}
+
+  /* ---------- Quality ---------- */
+  .qc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .qc .item{background:#fff;border:1px solid var(--line);padding:26px 22px;position:relative}
+  .qc .item::before{content:"";position:absolute;top:-1px;left:-1px;width:100%;height:2px;background:var(--signal)}
+  .qc .item .tag{font-family:var(--mono);font-size:.58rem;letter-spacing:.16em;color:var(--steel);text-transform:uppercase}
+  .qc .item h3{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:1.45rem;margin:14px 0 9px;line-height:1}
+  .qc .item p{font-size:.87rem;color:#5a6368}
+
+  /* ---------- Process ---------- */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));border:1px solid var(--line)}
+  .steps .step{padding:28px 22px;border-right:1px solid var(--line);position:relative}
+  .steps .step:last-child{border-right:none}
+  .steps .step .num{font-family:var(--mono);font-size:1.5rem;color:var(--signal);font-weight:600}
+  .steps .step h3{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:1.3rem;margin:12px 0 8px;line-height:1}
+  .steps .step p{font-size:.85rem;color:#5a6368}
+
+  /* ---------- About strip ---------- */
+  .strip{background:var(--graphite);color:#fff;padding:56px 24px}
+  .strip-in{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+  .strip h2{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:clamp(2rem,4vw,3rem);line-height:.95}
+  .strip h2 em{font-style:normal;color:var(--signal)}
+  .strip p{font-size:.92rem;color:#aeb6ba;line-height:1.75}
+  .strip .facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--linedk);border:1px solid var(--linedk)}
+  .strip .facts div{background:var(--graphite);padding:18px}
+  .strip .facts span{font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+  .strip .facts strong{display:block;font-family:var(--mono);font-size:.85rem;font-weight:500;margin-top:8px;color:#fff}
+
+  /* ---------- Inquiry ---------- */
+  .inq{display:grid;grid-template-columns:1fr 1.4fr;gap:0;border:1px solid var(--line);background:#fff}
+  .inq .side{padding:34px;border-right:1px solid var(--line)}
+  .inq .side h3{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:2rem;line-height:1}
+  .inq .side p{font-size:.88rem;color:#5a6368;margin-top:12px}
+  .inq .side .contact{margin-top:26px;font-family:var(--mono);font-size:.78rem;line-height:2;color:var(--ink)}
+  .inq .side .contact a{border-bottom:1px solid var(--signal)}
+  .form{padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form .full{grid-column:1/-1}
+  .form label{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);display:block;margin-bottom:6px}
+  .form input,.form textarea{width:100%;font-family:var(--sans);font-size:.92rem;padding:11px 12px;border:1px solid var(--line);background:var(--paper);outline:none;transition:border-color .15s}
+  .form input:focus,.form textarea:focus{border-color:var(--signal)}
+  .form textarea{min-height:96px;resize:vertical}
+  .form .send{grid-column:1/-1;justify-self:start;font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;background:var(--signal);color:#fff;border:1px solid var(--signal);padding:14px 34px;cursor:pointer;transition:background .15s}
+  .form .send:hover{background:var(--signal-dk)}
+  .form .note{grid-column:1/-1;font-family:var(--mono);font-size:.66rem;color:var(--steel)}
+
+  /* ---------- Footer ---------- */
+  footer{background:#0e1214;color:var(--steel);padding:32px 24px}
+  .foot-in{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  .foot-in .b{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:1.3rem;color:#fff}
+  .foot-in .b i{color:var(--signal);font-style:normal}
+  .foot-in p{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em}
+
+  /* ---------- Cart bar ---------- */
+  .cartbar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:150;background:var(--graphite);color:#fff;border-top:2px solid var(--signal)}
+  .cartbar.show{display:block}
+  .cartin{max-width:1280px;margin:0 auto;padding:13px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .cartin .c{font-family:var(--mono);font-size:.8rem;color:#c9d0d3}
+  .cartin .c b{font-family:var(--cond);font-size:1.5rem;color:var(--signal);margin-right:8px}
+  .cartin .acts{display:flex;gap:9px;margin-left:auto;flex-wrap:wrap}
+  .cartin .acts a,.cartin .acts button{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;border:1px solid var(--linedk);background:transparent;color:#fff;cursor:pointer;transition:all .14s}
+  .cartin .acts .wa{border-color:var(--signal);color:var(--signal)}
+  .cartin .acts a:hover,.cartin .acts button:hover{border-color:var(--signal);color:var(--signal)}
+
+  /* ---------- Lightbox ---------- */
+  .lb{display:none;position:fixed;inset:0;z-index:200;background:rgba(14,18,20,.94);align-items:center;justify-content:center;flex-direction:column;padding:24px}
+  .lb.show{display:flex}
+  .lb img{max-width:min(620px,92vw);max-height:72vh;background:#fff;padding:14px;object-fit:contain}
+  .lb .cap{font-family:var(--mono);letter-spacing:.1em;color:#fff;margin-top:16px;font-size:1rem}
+  .lb .cap b{color:var(--signal)}
+  .lb .x{position:absolute;top:18px;right:26px;background:none;border:none;color:#fff;font-size:2rem;cursor:pointer}
+
+  @media(max-width:860px){
+    .hdr nav{display:none}
+    .hero-in{padding-top:52px}
+    .sect-head p{margin-left:0}
+    .series,.inq,.strip-in{grid-template-columns:1fr}
+    .series .col:first-child,.inq .side{border-right:none;border-bottom:1px solid var(--line)}
+    .steps{grid-template-columns:1fr 1fr}
+    .steps .step:nth-child(2){border-right:none}
+    .steps .step:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  }
+  @media(max-width:560px){
+    .form{grid-template-columns:1fr}
+    .form .full{grid-column:auto}
+    .steps{grid-template-columns:1fr}
+    .steps .step{border-right:none;border-bottom:1px solid var(--line)}
+    .stat .n{font-size:2rem}
+    .tb{grid-template-columns:1fr 1fr}
+    .tb div:nth-child(2){border-right:none}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="hdr">
+    <div class="brand">ZJHS<b>/</b>AUTO PARTS<small>FUEL INJECTION SYSTEMS</small></div>
+    <nav>
+      <a href="#catalog">Catalogue</a>
+      <a href="#series">Series</a>
+      <a href="#quality">Inspection</a>
+      <a href="#process">Ordering</a>
+      <a href="#about">Company</a>
+      <a href="#inquiry">Enquiry</a>
+    </nav>
+    <a class="wa" href="https://wa.me/8619137180477" target="_blank" rel="noopener">WhatsApp ↗</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-in">
+    <div class="eyebrow">Technical Catalogue &nbsp;/&nbsp; Rev. 04 &nbsp;/&nbsp; 2026</div>
+    <h1>0445110<br><span class="mark">Common Rail</span><br><span class="thin">Injectors</span></h1>
+    <p class="lead">Precision diesel fuel injection components. <b>102 part numbers</b>, each verified against its engraved marking — supplied to distributors and workshops across Africa, South America and the Middle East.</p>
+    <div class="cta-row">
+      <a class="btn btn-solid" href="#catalog">View catalogue ↗</a>
+      <a class="btn btn-ghost" href="#inquiry">Request a quotation</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">102</div><div class="k">Listed part numbers</div></div>
+      <div class="stat"><div class="n"><em>100</em>%</div><div class="k">Checked before dispatch</div></div>
+      <div class="stat"><div class="n">24<em>h</em></div><div class="k">Quotation response</div></div>
+    </div>
+  </div>
+  <div class="titleblock">
+    <div class="tb">
+      <div><span>Drawing title</span><strong>0445110 Series / Common Rail Injector</strong></div>
+      <div><span>Dwg no.</span><strong>ZJHS-0445110</strong></div>
+      <div><span>Revision</span><strong>04</strong></div>
+      <div><span>Supplier</span><strong>Henan Zhongjin Hongsheng</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="sect grid-bg" id="catalog">
+  <div class="inner">
+    <div class="sect-head">
+      <div><div class="idx">01 — Catalogue</div><h2>Part number index</h2></div>
+      <p>Search by part number, isolate a series prefix, then add models to your enquiry list.</p>
+    </div>
+    <div class="toolbar">
+      <div class="search"><input id="search" type="text" placeholder="Search part number — e.g. 0445110072" autocomplete="off" aria-label="Search part number"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="count"><b id="shown">102</b> of 102 references shown</div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="sect white" id="series">
+  <div class="inner">
+    <div class="sect-head">
+      <div><div class="idx">02 — Series</div><h2>One family. Wide coverage.</h2></div>
+      <p>The 0445110 series is a widely used injector family. Mixed-model trial orders are welcome.</p>
+    </div>
+    <div class="series">
+      <div class="col">
+        <p>The 0445110 family covers a broad range of diesel applications. We supply over 100 part numbers in this series, so distributors and workshops can combine models in a single order.</p>
+        <p>Cannot find the number you need? Send us the marking from your old injector, or a clear photo of the part. We will confirm availability and cross-references before you order.</p>
+      </div>
+      <div class="col">
+        <div class="tag" style="font-family:var(--mono);font-size:.58rem;letter-spacing:.16em;color:var(--steel);text-transform:uppercase">Series prefixes in stock</div>
+        <div class="tags">
+          <span class="hi">04451100xx</span><span>04451101xx</span><span>04451102xx</span>
+          <span>04451103xx</span><span>04451104xx</span><span>04451105xx</span>
+          <span>04451106xx</span><span>04451107xx</span><span>04451108xx</span><span>04451109xx</span>
+        </div>
+        <p style="margin-top:22px;font-family:var(--mono);font-size:.74rem;color:var(--signal)">→ Send a photo for part-number verification</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect grid-bg" id="quality">
+  <div class="inner">
+    <div class="sect-head">
+      <div><div class="idx">03 — Inspection</div><h2>Before it leaves</h2></div>
+      <p>Four checks we run on every order — stated plainly, no promises we cannot keep.</p>
+    </div>
+    <div class="qc">
+      <div class="item"><div class="tag">Check 01</div><h3>Part number</h3><p>We verify the engraved marking matches the model on your order list.</p></div>
+      <div class="item"><div class="tag">Check 02</div><h3>Appearance</h3><p>Outer finish and appearance of each injector inspected before packing.</p></div>
+      <div class="item"><div class="tag">Check 03</div><h3>Packing</h3><p>Secure packing for international transit so parts arrive in good condition.</p></div>
+      <div class="item"><div class="tag">Check 04</div><h3>Order accuracy</h3><p>Models and quantities confirmed against your list before dispatch.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sect white" id="process">
+  <div class="inner">
+    <div class="sect-head">
+      <div><div class="idx">04 — Ordering</div><h2>From enquiry to shipment</h2></div>
+      <p>A clear four-step path, so you always know what happens next.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h3>Send your list</h3><p>Part numbers, or a photo of your old injector.</p></div>
+      <div class="step"><div class="num">02</div><h3>We confirm</h3><p>We verify references and availability with you.</p></div>
+      <div class="step"><div class="num">03</div><h3>Get a quote</h3><p>Pricing and shipping options for your quantity.</p></div>
+      <div class="step"><div class="num">04</div><h3>Shipment</h3><p>After confirmation, delivery to your country.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="strip" id="about">
+  <div class="strip-in">
+    <div>
+      <h2>Henan Zhongjin<br><em>Hongsheng</em> Trading</h2>
+      <p style="margin-top:18px">A trading company based in Henan, China, specialising in diesel fuel injection parts — common rail injectors, nozzles and related components. We work with distributors, workshops and importers across Africa, South America and other markets, and support customers with part-number cross-references before ordering.</p>
+    </div>
+    <div class="facts">
+      <div><span>Base</span><strong>Henan, China</strong></div>
+      <div><span>Focus</span><strong>Diesel injection</strong></div>
+      <div><span>Markets</span><strong>Africa / S. America</strong></div>
+      <div><span>Order type</span><strong>Mixed models OK</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="sect white" id="inquiry">
+  <div class="inner">
+    <div class="sect-head">
+      <div><div class="idx">05 — Enquiry</div><h2>Request a quotation</h2></div>
+      <p>Add models from the catalogue and they drop straight into the form below.</p>
+    </div>
+    <div class="inq">
+      <div class="side">
+        <h3>Tell us what<br>you need.</h3>
+        <p>We reply within 24 hours with pricing and shipping options for your quantity.</p>
+        <div class="contact">
+          WhatsApp &nbsp; +86 191 3718 0477<br>
+          Email &nbsp; <a href="mailto:Ericzhongjin2024@163.com">Ericzhongjin2024@163.com</a>
+        </div>
+      </div>
+      <form class="form" id="inqForm" name="enquiry" method="POST" data-netlify="true" action="/thanks.html">
+        <div><label for="n">Name *</label><input id="n" name="name" required placeholder="Your name"></div>
+        <div><label for="co">Company</label><input id="co" name="company" placeholder="Optional"></div>
+        <div><label for="cy">Country *</label><input id="cy" name="country" required placeholder="e.g. Madagascar"></div>
+        <div><label for="em">Email *</label><input id="em" name="email" type="email" required placeholder="you@company.com"></div>
+        <div class="full"><label for="pn">Part numbers *</label><textarea id="pn" name="models" required placeholder="e.g. 0445110072, 0445110254"></textarea></div>
+        <div><label for="qy">Quantity</label><input id="qy" name="quantity" placeholder="e.g. 20 pcs"></div>
+        <div><label for="ms">Message</label><input id="ms" name="message" placeholder="Optional"></div>
+        <button class="send" type="submit">Send enquiry ↗</button>
+        <p class="note">Your details are used only to answer this enquiry.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-in">
+    <div class="b">ZJHS<i>/</i>AUTO PARTS</div>
+    <p>© 2026 Henan Zhongjin Hongsheng Trading Co., Ltd. &nbsp;·&nbsp; Catalogue Rev. 04</p>
+    <p><a href="#top">Back to top ↑</a></p>
+  </div>
+</footer>
+
+<div class="cartbar" id="cartbar">
+  <div class="cartin">
+    <div class="c"><b id="cartn">0</b> part number(s) in your enquiry list</div>
+    <div class="acts">
+      <button type="button" id="fill">Fill enquiry form</button>
+      <a class="wa" id="cwa" href="#" target="_blank" rel="noopener">Send via WhatsApp ↗</a>
+      <button type="button" id="clear">Clear</button>
+    </div>
+  </div>
+</div>
+
+<div class="lb" id="lb">
+  <button class="x" id="lbx" type="button" aria-label="Close">×</button>
+  <img id="lbi" src="" alt="">
+  <div class="cap">Part no. <b id="lbc"></b></div>
+</div>
+
+<script>
+  const MODELS=["0445110011","0445110059","0445110072","0445110083","0445110095","0445110096","0445110100","0445110141","0445110146","0445110176","0445110183","0445110189","0445110201","0445110217","0445110254","0445110265","0445110266","0445110270","0445110275","0445110278","0445110290","0445110293","0445110310","0445110311","0445110313","0445110315","0445110319","0445110327","0445110340","0445110369","0445110376","0445110382","0445110411","0445110418","0445110419","0445110429","0445110445","0445110447","0445110457","0445110462","0445110464","0445110469","0445110487","0445110502","0445110512","0445110515","0445110520","0445110540","0445110549","0445110565","0445110567","0445110577","0445110580","0445110597","0445110606","0445110617","0445110623","0445110630","0445110632","0445110635","0445110646","0445110647","0445110660","0445110669","0445110670","0445110672","0445110678","0445110679","0445110680","0445110693","0445110694","0445110695","0445110696","0445110698","0445110706","0445110725","0445110726","0445110730","0445110733","0445110734","0445110735","0445110746","0445110748","0445110750","0445110756","0445110757","0445110780","0445110786","0445110787","0445110791","0445110795","0445110798","0445110802","0445110804","0445110807","0445110861","0445110862","0445110877","0445110917","0445110941","0445110942","0445110944"];
+
+  const grid=document.getElementById('grid'), chips=document.getElementById('chips'),
+        search=document.getElementById('search'), shown=document.getElementById('shown'),
+        cartbar=document.getElementById('cartbar'), cartn=document.getElementById('cartn');
+  const cart=new Set(); let group='ALL';
+  const groups=[...new Set(MODELS.map(m=>m.slice(0,8)))].sort();
+
+  function renderChips(){
+    chips.innerHTML=['ALL',...groups].map(g=>
+      `<button class="chip ${g===group?'active':''}" data-g="${g}">${g==='ALL'?'All models':g+'xx'}</button>`).join('');
+    chips.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{group=c.dataset.g;renderChips();render()});
+  }
+  function visible(){
+    const q=search.value.trim().toLowerCase();
+    return MODELS.filter(m=>(!q||m.includes(q))&&(group==='ALL'||m.slice(0,8)===group));
+  }
+  function render(){
+    const list=visible(); shown.textContent=list.length;
+    if(!list.length){grid.innerHTML='<div class="noresult">No reference matches. <b>Send us your number</b> — more models available than listed.</div>';return}
+    grid.innerHTML=list.map(m=>`
+      <article class="card ${cart.has(m)?'added':''}">
+        <div class="thumb" onclick="zoom('${m}')"><img src="images_jpg/${m}.jpg" alt="Injector ${m}" loading="lazy"><span class="ref">REF</span></div>
+        <div class="meta"><div class="pn">${m}</div><button class="add" onclick="pick('${m}',this)">${cart.has(m)?'✓ Added':'+ Add to enquiry'}</button></div>
+      </article>`).join('');
+  }
+  window.pick=(m,btn)=>{
+    if(cart.has(m)){cart.delete(m);btn.textContent='+ Add to enquiry'}else{cart.add(m);btn.textContent='✓ Added'}
+    btn.closest('.card').classList.toggle('added',cart.has(m));
+    cartn.textContent=cart.size; cartbar.classList.toggle('show',cart.size>0);
+    const list=[...cart].join(', ');
+    document.getElementById('cwa').href='https://wa.me/8619137180477?text='+encodeURIComponent('Hello, please quote these 0445110 injectors:\n'+list+'\nQty each:');
+  };
+  window.zoom=m=>{document.getElementById('lbi').src='images_jpg/'+m+'.jpg';document.getElementById('lbc').textContent=m;document.getElementById('lb').classList.add('show')};
+  const closeLb=()=>document.getElementById('lb').classList.remove('show');
+  document.getElementById('lbx').onclick=closeLb;
+  document.getElementById('lb').onclick=e=>{if(e.target.id==='lb')closeLb()};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+  search.oninput=render;
+  document.getElementById('fill').onclick=()=>{
+    if(cart.size)document.getElementById('pn').value=[...cart].join(', ');
+    document.getElementById('inquiry').scrollIntoView({behavior:'smooth'});
+  };
+  document.getElementById('clear').onclick=()=>{cart.clear();cartn.textContent=0;cartbar.classList.remove('show');render()};
+
+  renderChips(); render();
+</script>
+</body>
+</html>
