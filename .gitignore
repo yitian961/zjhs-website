@@ -3,3 +3,9 @@ images/
 !assets/favicon-*.png
 !assets/logo-square.png
 .wbapp_*.genie
+
+# temp files
+_a11y.js
+_probe.js
+_probe.html
+_t*.html
